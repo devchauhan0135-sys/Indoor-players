@@ -1,0 +1,16 @@
+{
+  "name": "Indoor Players — Chess, Ludo, Carrom & More",
+  "short_name": "Indoor Players",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#161512",
+  "theme_color": "#161512",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "https://cdn-icons-png.flaticon.com/512/4363/4363827.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}
