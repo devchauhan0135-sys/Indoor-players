@@ -46,24 +46,30 @@
     .float-emoji { position: fixed; left: 50%; bottom: 120px; font-size: 3rem; z-index: 950; pointer-events: none; animation: floatUp 1.4s ease-out forwards; }
     @keyframes floatUp { 0% { transform: translate(-50%, 0) scale(0.5); opacity: 0; } 20% { transform: translate(-50%, -30px) scale(1.2); opacity: 1; } 100% { transform: translate(-50%, -220px) scale(1); opacity: 0; } }
 
-    /* ================= HOME SCREEN ================= */
-    .home-header { display: flex; justify-content: space-between; align-items: center; padding: 11px 14px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .brand { font-size: 1.15rem; font-weight: 900; display: flex; align-items: center; gap: 6px; letter-spacing: -0.3px; }
+    /* AUTH SCREEN */
+    .auth-overlay { position: fixed; inset: 0; background: var(--bg); z-index: 500; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .auth-overlay.show { display: flex; animation: fadeIn 0.25s ease; }
+    .auth-card { background: var(--panel); border: 1px solid var(--border); border-radius: 20px; padding: 24px 20px; width: 100%; max-width: 380px; text-align: center; box-shadow: 0 16px 40px rgba(0,0,0,0.12); }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
+    .auth-tab { padding: 9px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); font-weight: 800; font-size: 0.86rem; cursor: pointer; }
+    .auth-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    /* HOME SCREEN */
+    .home-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .brand { font-size: 1.1rem; font-weight: 900; display: flex; align-items: center; gap: 5px; letter-spacing: -0.3px; }
     .brand span { color: var(--accent); }
-    .header-right { display: flex; align-items: center; gap: 6px; }
-    .stat-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 5px 9px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; display: flex; align-items: center; gap: 4px; cursor: pointer; }
-    .icon-btn { background: var(--panel-2); border: 1px solid var(--border); width: 35px; height: 35px; border-radius: 10px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; }
+    .header-right { display: flex; align-items: center; gap: 5px; }
+    .stat-pill { background: var(--panel-2); border: 1px solid var(--border); padding: 4px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; display: flex; align-items: center; gap: 3px; cursor: pointer; }
+    .online-dot { width: 7px; height: 7px; border-radius: 50%; background: #22c55e; box-shadow: 0 0 6px #22c55e; display: inline-block; }
+    .icon-btn { background: var(--panel-2); border: 1px solid var(--border); width: 34px; height: 34px; border-radius: 10px; padding: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
 
-    .home-scroll { flex: 1; overflow-y: auto; padding: 13px 14px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .home-scroll { flex: 1; overflow-y: auto; padding: 12px 14px 24px; display: flex; flex-direction: column; gap: 11px; }
 
-    /* Clickable User Profile Card */
-    .profile-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; display: flex; align-items: center; gap: 11px; cursor: pointer; transition: border-color 0.15s; }
-    .profile-card:active { border-color: var(--accent); transform: scale(0.99); }
+    .profile-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 11px 13px; display: flex; align-items: center; gap: 11px; cursor: pointer; }
     .my-avatar-badge { width: 44px; height: 44px; border-radius: 12px; background: var(--panel-2); border: 2px solid var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; flex-shrink: 0; }
     .xp-bar { width: 100%; height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin-top: 5px; }
     .xp-fill { height: 100%; background: var(--accent); width: 20%; transition: width 0.4s; }
 
-    /* MAIN FLAGSHIP CHESS HERO CARD */
     .chess-hero { background: linear-gradient(145deg, var(--panel) 0%, var(--panel-2) 100%); border: 2px solid var(--accent); border-radius: 18px; padding: 15px; box-shadow: 0 8px 22px rgba(0,0,0,0.08); }
     .chess-hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 11px; }
     .flagship-badge { display: inline-block; font-size: 0.66rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 9px; border-radius: 999px; background: rgba(129,182,76,0.18); color: var(--accent-dark); margin-bottom: 4px; }
@@ -74,7 +80,6 @@
     .chess-quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
     .chess-quick-grid button { padding: 9px 8px; font-size: 0.82rem; display: flex; align-items: center; justify-content: center; gap: 5px; }
 
-    /* Action Strip */
     .pro-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
     .pro-tile { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px 4px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
     .pro-tile:active { transform: scale(0.96); border-color: var(--accent); }
@@ -82,9 +87,8 @@
     .pro-tile small { font-size: 0.68rem; font-weight: 800; color: var(--text); }
 
     .section-title { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
-
     .indoor-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
-    .indoor-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; transition: transform 0.14s, border-color 0.14s; }
+    .indoor-card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 12px; cursor: pointer; display: flex; align-items: center; gap: 10px; }
     .indoor-card:active { transform: scale(0.97); border-color: var(--accent); }
     .indoor-card .ic { font-size: 1.75rem; }
     .indoor-card strong { font-size: 0.86rem; font-weight: 800; display: block; }
@@ -104,33 +108,29 @@
     .nav-item span { font-size: 1.15rem; }
     .nav-item.active { color: var(--accent); }
 
-    /* ================= SHARED GAME HEADER & TOOLBAR ================= */
+    /* ONLINE LOBBY TABS */
+    .online-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+    .online-tab { padding: 8px 4px; text-align: center; font-size: 0.76rem; font-weight: 800; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--border); cursor: pointer; }
+    .online-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .lobby-player { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 11px; border-radius: 12px; background: var(--panel-2); margin-bottom: 7px; }
+    .lobby-player button { padding: 6px 11px; font-size: 0.76rem; }
+
+    /* SHARED GAME HEADER & TOOLBAR */
     .game-topbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .status-pill { font-size: 0.8rem; font-weight: 800; background: var(--panel-2); padding: 5px 12px; border-radius: 999px; max-width: 66%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .status-pill { font-size: 0.78rem; font-weight: 800; background: var(--panel-2); padding: 5px 12px; border-radius: 999px; max-width: 66%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
     .game-toolbar { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--panel); border-top: 1px solid var(--border); padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); flex-shrink: 0; }
     .tool-btn { background: transparent; border: none; padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.65rem; color: var(--muted); }
     .tool-btn span { font-size: 1.15rem; color: var(--text); }
-
     .emoji-bar { display: flex; justify-content: center; gap: 10px; padding: 4px 10px; background: var(--panel); border-top: 1px solid var(--border); flex-shrink: 0; }
     .emoji-btn { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; font-size: 1rem; }
 
-    /* ================= CHESS COACH BANNER ================= */
-    .coach-bar {
-      display: flex; align-items: center; gap: 9px; padding: 7px 12px;
-      background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0;
-    }
-    .coach-av {
-      width: 32px; height: 32px; border-radius: 50%; background: var(--accent);
-      display: flex; align-items: center; justify-content: center; font-size: 1.15rem; flex-shrink: 0;
-    }
-    .coach-bubble {
-      flex: 1; background: var(--panel-2); border-radius: 10px; padding: 6px 10px;
-      font-size: 0.76rem; line-height: 1.3; color: var(--text);
-    }
+    /* CHESS COACH & BOARD */
+    .coach-bar { display: flex; align-items: center; gap: 9px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .coach-av { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .coach-bubble { flex: 1; background: var(--panel-2); border-radius: 10px; padding: 5px 10px; font-size: 0.75rem; line-height: 1.3; color: var(--text); }
     .coach-bubble strong { color: var(--accent-dark); }
     [data-mode="dark"] .coach-bubble strong { color: var(--accent); }
 
-    /* ================= 1. CHESS VIEW ================= */
     .move-strip { display: flex; align-items: center; gap: 6px; padding: 4px 12px; overflow-x: auto; white-space: nowrap; flex-shrink: 0; scrollbar-width: none; font-family: 'Courier New', monospace; font-size: 0.76rem; min-height: 26px; }
     .move-strip::-webkit-scrollbar { display: none; }
     .m-num { color: var(--muted); margin-left: 4px; }
@@ -178,7 +178,7 @@
     .drag-ghost.w { color: #fff; text-shadow: 0 2px 4px #000; }
     .drag-ghost.b { color: #161616; text-shadow: 0 1px 2px rgba(255,255,255,0.5); }
 
-    /* ================= 2. LUDO KING VIEW ================= */
+    /* LUDO, SNAKES, CARROM, TTT */
     #ludoView { background: radial-gradient(circle at center, #1b3b73 0%, #0b1936 100%); }
     .ludo-king-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 6px 10px; gap: 7px; }
     .lk-row { width: min(96vw, 430px); display: flex; justify-content: space-between; align-items: center; gap: 10px; }
@@ -204,7 +204,6 @@
     .dice-btn.rolling { animation: diceShake 0.3s linear infinite; }
     @keyframes diceShake { 0% { transform: rotate(0deg) scale(1.1); } 25% { transform: rotate(-20deg); } 75% { transform: rotate(20deg); } 100% { transform: rotate(0deg); } }
 
-    /* ================= 3. SNAKE & LADDER VIEW ================= */
     .snl-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; gap: 10px; }
     .snl-board-wrap { width: min(96vw, 430px, 56dvh); height: min(96vw, 430px, 56dvh); position: relative; border: 4px solid var(--accent); border-radius: 12px; overflow: hidden; box-shadow: 0 14px 32px rgba(0,0,0,0.25); background: #fff; }
     .snl-grid { display: grid; grid-template-columns: repeat(10, 1fr); grid-template-rows: repeat(10, 1fr); width: 100%; height: 100%; }
@@ -214,7 +213,6 @@
     .snl-token { position: absolute; width: 7.2%; height: 7.2%; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 4px 8px rgba(0,0,0,0.55); z-index: 10; transform: translate(-50%, -50%); transition: left 0.22s ease, top 0.22s ease; }
     .snl-controls { width: min(94vw, 420px); background: var(--panel); border: 1px solid var(--border); padding: 10px 16px; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; }
 
-    /* ================= 4. CARROM VIEW ================= */
     .carrom-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 8px; gap: 10px; }
     .carrom-scores { width: 100%; max-width: 420px; display: flex; justify-content: space-between; align-items: center; background: var(--panel); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; }
     .c-score-box { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 0.9rem; }
@@ -223,15 +221,13 @@
     .striker-control { width: min(92vw, 400px); background: var(--panel); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; display: flex; flex-direction: column; gap: 6px; }
     .striker-control input[type="range"] { width: 100%; padding: 0; accent-color: var(--accent); }
 
-    /* ================= 5. TIC-TAC-TOE VIEW ================= */
     .ttt-stage { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; padding: 16px; }
     .ttt-grid { width: min(86vw, 330px); height: min(86vw, 330px); display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .ttt-cell { background: var(--panel); border: 2px solid var(--border); border-radius: 16px; display: flex; align-items: center; justify-content: center; font-size: 3.4rem; font-weight: 900; cursor: pointer; transition: 0.15s; }
-    .ttt-cell:active { transform: scale(0.95); }
     .ttt-cell.x { color: #0284c7; } .ttt-cell.o { color: #e11d48; }
     .ttt-cell.win-cell { border-color: var(--accent); background: rgba(129,182,76,0.2); }
 
-    /* ================= SHEETS, PROFILE & MODALS ================= */
+    /* SHEETS & MODALS */
     .sheet-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.62); backdrop-filter: blur(3px); display: none; align-items: flex-end; justify-content: center; z-index: 200; }
     .sheet-backdrop.center { align-items: center; padding: 16px; }
     .sheet-backdrop.show { display: flex; animation: fadeIn 0.18s ease; }
@@ -244,7 +240,6 @@
     .field label { display: block; font-size: 0.78rem; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
     .field select, .field input { width: 100%; }
 
-    /* Profile Stats Grid */
     .prof-stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
     .p-stat-box { background: var(--panel-2); border: 1px solid var(--border); border-radius: 12px; padding: 9px 4px; text-align: center; }
     .p-stat-box strong { font-size: 1.05rem; display: block; color: var(--accent-dark); }
@@ -271,7 +266,7 @@
     .badge-row { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: var(--panel-2); margin-bottom: 8px; }
     .badge-row.locked { opacity: 0.45; filter: grayscale(1); }
     .champ-item { display: flex; align-items: center; gap: 12px; padding: 10px; border-radius: 12px; background: var(--panel-2); margin-bottom: 8px; cursor: pointer; }
-    .chat-list { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; height: 170px; overflow-y: auto; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; }
+    .chat-list { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; height: 160px; overflow-y: auto; padding: 10px; margin-bottom: 10px; display: flex; flex-direction: column; gap: 6px; font-size: 0.82rem; }
     .chat-msg strong { color: var(--accent); }
     .quick-chat-row { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 8px; }
     .quick-chat-row button { padding: 5px 10px; font-size: 0.74rem; white-space: nowrap; }
@@ -283,12 +278,31 @@
 
 <canvas id="confettiCanvas"></canvas>
 
+<!-- WELCOME / LOGIN / GUEST SCREEN -->
+<div class="auth-overlay" id="authOverlay">
+  <div class="auth-card">
+    <div style="font-size:3rem; color:var(--accent);">♛</div>
+    <h1 style="font-size:1.45rem; font-weight:900; margin-top:4px;">Indoor Players</h1>
+    <p style="font-size:0.8rem; color:var(--muted); margin-top:2px;">Apna account login karo ya Guest ke roop me khelo</p>
+    <div class="auth-tabs">
+      <div class="auth-tab active" id="tabLogin" onclick="setAuthTab('login')">Login</div>
+      <div class="auth-tab" id="tabRegister" onclick="setAuthTab('register')">New Account</div>
+    </div>
+    <div class="field"><label>Username</label><input type="text" id="authUser" placeholder="e.g., dev_chess" maxlength="18" /></div>
+    <div class="field"><label>Password</label><input type="password" id="authPass" placeholder="••••••••" maxlength="24" /></div>
+    <div id="authError" style="color:#dc2626; font-size:0.78rem; min-height:18px; margin-bottom:8px;"></div>
+    <button class="primary" id="authSubmitBtn" style="width:100%; margin-bottom:10px;" onclick="submitAuth()">Login & Load Game</button>
+    <button style="width:100%;" onclick="continueAsGuest()">👤 Play as Guest</button>
+  </div>
+</div>
+
 <div class="app-shell">
   <!-- ===================== HOME SCREEN ===================== -->
   <section id="homeView" class="view active">
     <header class="home-header">
       <div class="brand">♛ Indoor <span>Players</span></div>
       <div class="header-right">
+        <div class="stat-pill" onclick="openOnlineSheet('lobby')" title="Online Players"><span class="online-dot"></span> <span id="onlineCount">1</span></div>
         <div class="stat-pill" style="color:#ea580c;" onclick="openSheet('achieveSheet')">🔥 <span id="streakCount">0</span></div>
         <div class="stat-pill" style="color:#ca8a04;" onclick="openSheet('shopSheet')">🪙 <span id="coinCount">500</span></div>
         <button class="icon-btn" onclick="openSheet('settingsSheet')" title="Settings">⚙️</button>
@@ -296,12 +310,11 @@
     </header>
 
     <div class="home-scroll">
-      <!-- Clickable User Profile Card -->
       <div class="profile-card" onclick="openProfileSheet()">
         <div class="my-avatar-badge" id="homeAvatar">🧑</div>
         <div style="flex:1; min-width:0;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong id="homePlayerName" style="font-size:0.94rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇮🇳 Player</strong>
+            <strong id="homePlayerName" style="font-size:0.92rem; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">🇮🇳 Guest</strong>
             <span style="font-size:0.74rem; font-weight:800; color:var(--accent-dark);" id="homeEloBadge">ELO 800</span>
           </div>
           <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--muted); margin-top:1px;">
@@ -319,40 +332,31 @@
           <div>
             <span class="flagship-badge">★ Main Game • Live Coach + Stockfish</span>
             <h1>Chess Arena</h1>
-            <p>Easy → God Level, World Champs & Online Rooms</p>
+            <p>Quick Match, Challenge Friends, World Champs</p>
           </div>
           <div class="hero-king">♛</div>
         </div>
         <div class="chess-quick-grid">
-          <button class="primary" onclick="openSheet('chessSetupSheet')">🤖 Play Robot</button>
+          <button class="primary" onclick="openOnlineSheet('quick')">🌐 Play Online</button>
+          <button onclick="openSheet('chessSetupSheet')">🤖 Play Robot</button>
           <button onclick="openSheet('champSheet')">🏆 Champions</button>
-          <button onclick="openOnlineSheet()">🌐 Online Room</button>
           <button onclick="launchChess('friend')">👥 2-Player</button>
         </div>
       </div>
 
-      <!-- Pro Features Strip -->
       <div class="pro-strip">
         <div class="pro-tile" onclick="startDailyPuzzle()"><span>🧩</span><small>Puzzle</small></div>
+        <div class="pro-tile" onclick="openLeaderboard()"><span>🏆</span><small>Top 15</small></div>
         <div class="pro-tile" onclick="openSheet('shopSheet')"><span>🛒</span><small>Shop</small></div>
-        <div class="pro-tile" onclick="openProfileSheet()"><span>👤</span><small>Profile</small></div>
         <div class="pro-tile" onclick="claimDaily()"><span>🎁</span><small id="dailyTileTxt">Daily</small></div>
       </div>
 
       <div class="section-title">More Indoor Games</div>
       <div class="indoor-grid">
-        <div class="indoor-card" onclick="openSheet('ludoSetupSheet')">
-          <div class="ic">🎲</div><div><strong>Ludo King</strong><small>2P / 4P Bots</small></div>
-        </div>
-        <div class="indoor-card" onclick="openSheet('snlSetupSheet')">
-          <div class="ic">🐍</div><div><strong>Snake & Ladder</strong><small>10×10 Classic</small></div>
-        </div>
-        <div class="indoor-card" onclick="openSheet('carromSetupSheet')">
-          <div class="ic">🎯</div><div><strong>Carrom Pro</strong><small>2D Physics</small></div>
-        </div>
-        <div class="indoor-card" onclick="openSheet('tttSetupSheet')">
-          <div class="ic">❌</div><div><strong>Tic-Tac-Toe</strong><small>Quick Match</small></div>
-        </div>
+        <div class="indoor-card" onclick="openSheet('ludoSetupSheet')"><div class="ic">🎲</div><div><strong>Ludo King</strong><small>2P / 4P Bots</small></div></div>
+        <div class="indoor-card" onclick="openSheet('snlSetupSheet')"><div class="ic">🐍</div><div><strong>Snake & Ladder</strong><small>10×10 Classic</small></div></div>
+        <div class="indoor-card" onclick="openSheet('carromSetupSheet')"><div class="ic">🎯</div><div><strong>Carrom Pro</strong><small>2D Physics</small></div></div>
+        <div class="indoor-card" onclick="openSheet('tttSetupSheet')"><div class="ic">❌</div><div><strong>Tic-Tac-Toe</strong><small>Quick Match</small></div></div>
       </div>
 
       <div class="section-title">Recent Game History</div>
@@ -367,8 +371,8 @@
 
     <nav class="bottom-nav">
       <div class="nav-item active" onclick="goHome()"><span>🏠</span>Home</div>
-      <div class="nav-item" onclick="openSheet('chessSetupSheet')"><span>♛</span>Chess</div>
-      <div class="nav-item" onclick="openSheet('ludoSetupSheet')"><span>🎲</span>Ludo</div>
+      <div class="nav-item" onclick="openOnlineSheet('lobby')"><span>🌐</span>Online</div>
+      <div class="nav-item" onclick="openLeaderboard()"><span>🏆</span>Rank</div>
       <div class="nav-item" onclick="openProfileSheet()"><span>👤</span>Profile</div>
       <div class="nav-item" onclick="openSheet('settingsSheet')"><span>⚙️</span>Settings</div>
     </nav>
@@ -378,14 +382,13 @@
   <section id="chessView" class="view">
     <header class="game-topbar">
       <button class="icon-btn" onclick="goHome()">←</button>
-      <div class="status-pill" id="statusText">White to move</div>
+      <div class="status-pill" id="statusText" onclick="reopenGameOverIfEnded()">White to move</div>
       <button class="icon-btn" onclick="openSheet('settingsSheet')">⚙️</button>
     </header>
 
-    <!-- LIVE CHESS COACH BUBBLE -->
     <div class="coach-bar" id="coachBar">
       <div class="coach-av">🎓</div>
-      <div class="coach-bubble" id="coachText"><strong>Coach Arjun:</strong> Control the center with e4 or d4 to start strong!</div>
+      <div class="coach-bubble" id="coachText"><strong>Coach Arjun:</strong> Control the center with e4 or d4!</div>
     </div>
 
     <div class="move-strip" id="moveStrip"></div>
@@ -420,7 +423,7 @@
     </div>
 
     <footer class="game-toolbar">
-      <button class="tool-btn" id="hintBtn"><span>💡</span>Coach Hint</button>
+      <button class="tool-btn" id="hintBtn"><span>💡</span>Hint</button>
       <button class="tool-btn" id="undoBtn"><span>↩️</span>Undo</button>
       <button class="tool-btn" id="flipBtn"><span>⇅</span>Flip</button>
       <button class="tool-btn" onclick="openSheet('chatSheet')"><span>💬</span>Chat</button>
@@ -520,73 +523,118 @@
 
 <!-- ===================== SHEETS & MODALS ===================== -->
 
+<!-- UPGRADED EASY ONLINE HUB (QUICK MATCH + CHALLENGE LOBBY + ROOM CODE) -->
+<div class="sheet-backdrop" id="onlineSheet" onclick="backdropClose(event,'onlineSheet')">
+  <div class="sheet">
+    <div class="sheet-head"><h2>🌐 Online Chess Hub</h2><button class="icon-btn" onclick="closeSheet('onlineSheet')">✕</button></div>
+
+    <div class="online-tabs">
+      <div class="online-tab active" id="otQuick" onclick="switchOnlineTab('quick')">⚡ Quick</div>
+      <div class="online-tab" id="otLobby" onclick="switchOnlineTab('lobby')">⚔️ Players</div>
+      <div class="online-tab" id="otCode" onclick="switchOnlineTab('code')">🔑 Code</div>
+    </div>
+
+    <div class="field"><label>Match Timer</label>
+      <select id="onlineTimeSelect">
+        <option value="300" selected>⏱️ 5 Minutes</option>
+        <option value="600">⏱️ 10 Minutes</option>
+        <option value="1800">⏱️ 30 Minutes</option>
+        <option value="0">∞ No Timer</option>
+      </select>
+    </div>
+
+    <!-- Tab 1: Quick Match -->
+    <div id="onlineTabQuick">
+      <p style="font-size:0.8rem; color:var(--muted); margin-bottom:12px;">1 tap me kisi bhi free online player ke saath live match lagao!</p>
+      <button class="primary" id="quickMatchBtn" style="width:100%;" onclick="startQuickMatch()">⚡ Find Random Opponent</button>
+      <p id="quickMatchStatus" style="font-size:0.8rem; color:var(--accent-dark); font-weight:700; text-align:center; margin-top:10px; min-height:18px;"></p>
+    </div>
+
+    <!-- Tab 2: Live Players Lobby (Request / Accept) -->
+    <div id="onlineTabLobby" style="display:none;">
+      <p style="font-size:0.78rem; color:var(--muted); margin-bottom:8px;">Kisi bhi online player ko direct challenge request bhejo:</p>
+      <div id="onlineLobbyList" style="max-height:220px; overflow-y:auto;"></div>
+    </div>
+
+    <!-- Tab 3: Room Code -->
+    <div id="onlineTabCode" style="display:none;">
+      <button class="primary" id="createRoomBtn" style="width:100%; margin-bottom:12px;">Create Private Room & Link</button>
+      <div style="display:flex; gap:8px; margin-bottom:8px;">
+        <input type="text" id="joinCodeInput" placeholder="ENTER 6-LETTER CODE" maxlength="6" style="flex:1; text-transform:uppercase; letter-spacing:2px;" />
+        <button id="joinRoomBtn">Join</button>
+      </div>
+    </div>
+
+    <div id="onlineErrorMsg" style="color:#dc2626; font-size:0.8rem; min-height:18px; margin-top:6px;"></div>
+  </div>
+</div>
+
+<!-- INCOMING CHALLENGE (REQUEST / ACCEPT POPUP) -->
+<div class="sheet-backdrop center" id="challengeModal">
+  <div class="sheet">
+    <div id="chAvatar" style="font-size:3rem; margin-bottom:4px;">⚔️</div>
+    <h2 style="font-size:1.25rem; margin-bottom:4px;">Match Challenge!</h2>
+    <p id="chText" style="color:var(--muted); font-size:0.86rem; margin-bottom:16px;"></p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <button class="primary" id="acceptChallengeBtn">Accept ✅</button>
+      <button style="color:#dc2626;" id="declineChallengeBtn">Decline ❌</button>
+    </div>
+  </div>
+</div>
+
+<!-- DRAW OFFER / REMATCH POPUP -->
+<div class="sheet-backdrop center" id="confirmOnlineModal">
+  <div class="sheet">
+    <div style="font-size:2.8rem; margin-bottom:6px;">🤝</div>
+    <h2 id="coTitle" style="font-size:1.2rem; margin-bottom:6px;">Request</h2>
+    <p id="coSub" style="color:var(--muted); font-size:0.84rem; margin-bottom:16px;"></p>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+      <button class="primary" id="coAcceptBtn">Accept</button>
+      <button id="coDeclineBtn">Decline</button>
+    </div>
+  </div>
+</div>
+
+<!-- GLOBAL LEADERBOARD SHEET -->
+<div class="sheet-backdrop" id="leaderboardSheet" onclick="backdropClose(event,'leaderboardSheet')">
+  <div class="sheet">
+    <div class="sheet-head"><h2>🏆 Global Top 15</h2><button class="icon-btn" onclick="closeSheet('leaderboardSheet')">✕</button></div>
+    <div id="leaderboardList"></div>
+  </div>
+</div>
+
 <!-- USER PROFILE SHEET -->
 <div class="sheet-backdrop" id="profileSheet" onclick="backdropClose(event,'profileSheet')">
   <div class="sheet">
     <div class="sheet-head"><h2>👤 User Profile</h2><button class="icon-btn" onclick="closeSheet('profileSheet')">✕</button></div>
-
     <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
       <div class="my-avatar-badge" id="profAvatarBig" style="width:58px; height:58px; font-size:2rem;" onclick="closeSheet('profileSheet'); openSheet('shopSheet');">🧑</div>
       <div style="flex:1;">
-        <strong id="profDisplayTitle" style="font-size:1.1rem;">🇮🇳 Player</strong>
-        <div id="profDisplayBio" style="font-size:0.78rem; color:var(--muted); margin-top:2px;">Future Grandmaster</div>
-        <button style="margin-top:6px; padding:4px 10px; font-size:0.72rem;" onclick="closeSheet('profileSheet'); openSheet('shopSheet');">Change Avatar 🛒</button>
+        <strong id="profDisplayTitle" style="font-size:1.05rem;">🇮🇳 Guest</strong>
+        <div id="profUsernameTag" style="font-size:0.74rem; color:var(--accent-dark); font-weight:700;">@guest</div>
+        <div id="profDisplayBio" style="font-size:0.76rem; color:var(--muted);">Future Grandmaster</div>
       </div>
     </div>
-
     <div class="prof-stats-grid">
       <div class="p-stat-box"><strong id="stElo">800</strong><small>Chess ELO</small></div>
       <div class="p-stat-box"><strong id="stMatches">0</strong><small>Matches</small></div>
       <div class="p-stat-box"><strong id="stWinRate">0%</strong><small>Win Rate</small></div>
       <div class="p-stat-box"><strong id="stBestStreak">0</strong><small>Best 🔥</small></div>
     </div>
-
-    <div class="field">
-      <label>Player Name</label>
-      <input type="text" id="profNameInput" maxlength="20" placeholder="Enter your name" />
-    </div>
-    <div class="field">
-      <label>Bio / Tagline</label>
-      <input type="text" id="profBioInput" maxlength="40" placeholder="e.g., Chess & Ludo Lover" />
-    </div>
-    <div class="field">
-      <label>Country / Flag</label>
+    <div class="field"><label>Display Name</label><input type="text" id="profNameInput" maxlength="20" /></div>
+    <div class="field"><label>Bio / Tagline</label><input type="text" id="profBioInput" maxlength="40" /></div>
+    <div class="field"><label>Country / Flag</label>
       <select id="profFlagSelect">
-        <option value="🇮🇳">🇮🇳 India</option>
-        <option value="🇺🇸">🇺🇸 USA</option>
-        <option value="🇬🇧">🇬🇧 UK</option>
-        <option value="🇳🇴">🇳🇴 Norway</option>
-        <option value="🇺🇿">🇺🇿 Uzbekistan</option>
-        <option value="🇯🇵">🇯🇵 Japan</option>
+        <option value="🇮🇳">🇮🇳 India</option><option value="🇺🇸">🇺🇸 USA</option><option value="🇬🇧">🇬🇧 UK</option>
+        <option value="🇳🇴">🇳🇴 Norway</option><option value="🇺🇿">🇺🇿 Uzbekistan</option><option value="🇯🇵">🇯🇵 Japan</option>
       </select>
     </div>
-    <button class="primary" style="width:100%;" onclick="saveUserProfile()">Save Profile</button>
+    <button class="primary" style="width:100%; margin-bottom:8px;" onclick="saveUserProfile()">Save Profile</button>
+    <button style="width:100%; color:#dc2626;" onclick="logoutAccount()">🚪 Switch Account / Logout</button>
   </div>
 </div>
 
-<!-- Shop Sheet -->
-<div class="sheet-backdrop" id="shopSheet" onclick="backdropClose(event,'shopSheet')">
-  <div class="sheet">
-    <div class="sheet-head"><h2>🛒 Indoor Players Shop</h2><button class="icon-btn" onclick="closeSheet('shopSheet')">✕</button></div>
-    <p style="font-size:0.8rem; color:#ca8a04; font-weight:800; margin-bottom:12px;">Your Balance: 🪙 <span id="shopCoins">500</span></p>
-    <div class="section-title" style="margin-bottom:6px;">Carrom Strikers</div>
-    <div class="shop-grid" id="shopStrikers"></div>
-    <div class="section-title" style="margin-bottom:6px;">Ludo & Snakes Dice</div>
-    <div class="shop-grid" id="shopDice"></div>
-    <div class="section-title" style="margin-bottom:6px;">Profile Avatars</div>
-    <div class="shop-grid" id="shopAvatars"></div>
-  </div>
-</div>
-
-<!-- Achievements Sheet -->
-<div class="sheet-backdrop" id="achieveSheet" onclick="backdropClose(event,'achieveSheet')">
-  <div class="sheet">
-    <div class="sheet-head"><h2>🏅 Achievements & Badges</h2><button class="icon-btn" onclick="closeSheet('achieveSheet')">✕</button></div>
-    <div id="achieveList"></div>
-  </div>
-</div>
-
-<!-- Chess Setup -->
+<!-- Chess Setup (Timer + Choose Side) -->
 <div class="sheet-backdrop" id="chessSetupSheet" onclick="backdropClose(event,'chessSetupSheet')">
   <div class="sheet">
     <div class="sheet-head"><h2>♛ Chess Setup</h2><button class="icon-btn" onclick="closeSheet('chessSetupSheet')">✕</button></div>
@@ -597,14 +645,36 @@
         <option value="5">Level 5 — Grandmaster (~2600)</option><option value="6">Level 6 — GOD LEVEL (Stockfish 3200+)</option>
       </select>
     </div>
-    <div class="field"><label>Time Control</label>
-      <select id="timeSelect"><option value="0">Unlimited</option><option value="180">3 min</option><option value="300" selected>5 min</option><option value="600">10 min</option></select>
+    <div class="field"><label>Choose Side</label>
+      <select id="sideSelect">
+        <option value="w" selected>♔ White Side (First Move)</option>
+        <option value="b">♚ Black Side</option>
+        <option value="random">🎲 Random Side</option>
+      </select>
+    </div>
+    <div class="field"><label>Timer</label>
+      <select id="timeSelect">
+        <option value="300" selected>⏱️ 5 Minutes</option><option value="600">⏱️ 10 Minutes</option>
+        <option value="1800">⏱️ 30 Minutes</option><option value="0">∞ No Timer</option>
+      </select>
     </div>
     <button class="primary" style="width:100%;" onclick="closeSheet('chessSetupSheet'); launchChess('robot');">Start Match</button>
   </div>
 </div>
 
-<!-- Other Setups -->
+<!-- Shop, Achievements & Setups -->
+<div class="sheet-backdrop" id="shopSheet" onclick="backdropClose(event,'shopSheet')">
+  <div class="sheet">
+    <div class="sheet-head"><h2>🛒 Shop</h2><button class="icon-btn" onclick="closeSheet('shopSheet')">✕</button></div>
+    <p style="font-size:0.8rem; color:#ca8a04; font-weight:800; margin-bottom:12px;">Balance: 🪙 <span id="shopCoins">500</span></p>
+    <div class="section-title" style="margin-bottom:6px;">Carrom Strikers</div><div class="shop-grid" id="shopStrikers"></div>
+    <div class="section-title" style="margin-bottom:6px;">Ludo & Snakes Dice</div><div class="shop-grid" id="shopDice"></div>
+    <div class="section-title" style="margin-bottom:6px;">Profile Avatars</div><div class="shop-grid" id="shopAvatars"></div>
+  </div>
+</div>
+<div class="sheet-backdrop" id="achieveSheet" onclick="backdropClose(event,'achieveSheet')">
+  <div class="sheet"><div class="sheet-head"><h2>🏅 Badges</h2><button class="icon-btn" onclick="closeSheet('achieveSheet')">✕</button></div><div id="achieveList"></div></div>
+</div>
 <div class="sheet-backdrop" id="ludoSetupSheet" onclick="backdropClose(event,'ludoSetupSheet')">
   <div class="sheet"><div class="sheet-head"><h2>🎲 Ludo King</h2><button class="icon-btn" onclick="closeSheet('ludoSetupSheet')">✕</button></div>
     <button class="primary" style="width:100%; margin-bottom:10px;" onclick="startLudo('bot2')">1 vs. 1 Robot</button>
@@ -634,16 +704,6 @@
   <div class="sheet"><div class="sheet-head"><h2>🏆 World Champions</h2><button class="icon-btn" onclick="closeSheet('champSheet')">✕</button></div><div id="champList"></div></div>
 </div>
 
-<!-- Online Chess -->
-<div class="sheet-backdrop" id="onlineSheet" onclick="backdropClose(event,'onlineSheet')">
-  <div class="sheet"><div class="sheet-head"><h2>🌐 Online Chess Room</h2><button class="icon-btn" onclick="closeSheet('onlineSheet')">✕</button></div>
-    <p id="onlineServerNote" style="font-size:0.78rem; color:var(--muted); margin-bottom:10px;">Create a room & invite via WhatsApp!</p>
-    <button class="primary" id="createRoomBtn" style="width:100%; margin-bottom:12px;">Create Private Room</button>
-    <div style="display:flex; gap:8px; margin-bottom:8px;"><input type="text" id="joinCodeInput" placeholder="ROOM CODE" maxlength="6" style="flex:1; text-transform:uppercase; letter-spacing:2px;" /><button id="joinRoomBtn">Join</button></div>
-    <div id="onlineErrorMsg" style="color:#ef4444; font-size:0.8rem; min-height:18px;"></div>
-  </div>
-</div>
-
 <!-- Pro Settings -->
 <div class="sheet-backdrop" id="settingsSheet" onclick="backdropClose(event,'settingsSheet')">
   <div class="sheet">
@@ -665,14 +725,17 @@
   </div>
 </div>
 
-<!-- Chat & WhatsApp Invite Sheet -->
+<!-- Chat Sheet (with Draw Offer & WhatsApp Direct Join Link) -->
 <div class="sheet-backdrop" id="chatSheet" onclick="backdropClose(event,'chatSheet')">
   <div class="sheet">
     <div class="sheet-head"><h2>💬 Match Chat</h2><button class="icon-btn" onclick="closeSheet('chatSheet')">✕</button></div>
     <div id="roomCodeBanner" style="display:none; background:var(--bg); border:1px dashed var(--accent); padding:10px; border-radius:10px; text-align:center; margin-bottom:10px;">
       <div style="font-size:0.7rem; color:var(--muted);">ROOM CODE</div>
       <div id="activeRoomCode" style="font-size:1.35rem; font-weight:900; letter-spacing:4px; color:var(--accent);">------</div>
-      <button class="wa-btn" id="waInviteBtn" style="margin-top:8px; padding:7px 14px; font-size:0.8rem;">📲 Share on WhatsApp</button>
+      <div style="display:flex; gap:8px; justify-content:center; margin-top:8px;">
+        <button class="wa-btn" id="waInviteBtn" style="padding:7px 12px; font-size:0.78rem;">📲 WhatsApp Link</button>
+        <button id="offerDrawBtn" style="padding:7px 12px; font-size:0.78rem;">🤝 Offer Draw</button>
+      </div>
     </div>
     <div class="chat-list" id="chatBox"></div>
     <div class="quick-chat-row">
@@ -685,12 +748,13 @@
   </div>
 </div>
 
-<!-- Game Over Popup -->
+<!-- Game Over Popup (WITH SHOW BOARD & ONLINE REMATCH) -->
 <div class="sheet-backdrop center" id="gameOverModal">
   <div class="sheet">
     <div id="gameOverIcon" style="font-size:3.5rem; margin-bottom:6px;">🏆</div>
     <h2 id="gameOverTitle" style="font-size:1.35rem; margin-bottom:6px;">You Win!</h2>
-    <p id="gameOverSub" style="color:var(--muted); font-size:0.86rem; margin-bottom:16px;"></p>
+    <p id="gameOverSub" style="color:var(--muted); font-size:0.86rem; margin-bottom:14px;"></p>
+    <button id="showBoardBtn" style="width:100%; margin-bottom:10px; display:none;" onclick="closeSheet('gameOverModal')">👁️ Show Chess Board</button>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
       <button class="primary" id="playAgainBtn">Play Again</button>
       <button onclick="closeSheet('gameOverModal'); goHome();">Home</button>
@@ -705,7 +769,104 @@
 
 <script>
 /* =========================================================
-   0. CORE: SOUND, HAPTICS, CONFETTI, USER PROFILE & SHOP
+   0. AUTH SYSTEM + PRESENCE SYNC
+========================================================= */
+let authMode = 'login';
+let session = JSON.parse(localStorage.getItem('indoor_players_session_v7') || 'null');
+const LOCAL_ACCOUNTS_KEY = 'indoor_players_accounts_v7';
+const urlRoomCode = new URLSearchParams(window.location.search).get('room');
+
+function defaultProfile(name = 'Guest', username = 'guest') {
+  return {
+    username, name, bio: 'Future Grandmaster', flag: '🇮🇳',
+    elo: 800, coins: 500, xp: 20, streak: 0, bestStreak: 0, matches: 0, wins: 0, puzzles: 0, lastDaily: '',
+    owned: ['gold', 'classic', '🧑'], eqStriker: 'gold', eqDice: 'classic', eqAvatar: '🧑'
+  };
+}
+let profile = defaultProfile(), matchHistory = [];
+
+function setAuthTab(m) {
+  authMode = m;
+  document.getElementById('tabLogin').classList.toggle('active', m === 'login');
+  document.getElementById('tabRegister').classList.toggle('active', m === 'register');
+  document.getElementById('authSubmitBtn').textContent = m === 'login' ? 'Login & Load Game' : 'Create Account';
+  document.getElementById('authError').textContent = '';
+}
+
+async function submitAuth() {
+  const username = document.getElementById('authUser').value.trim(), password = document.getElementById('authPass').value;
+  const errEl = document.getElementById('authError');
+  if (username.length < 3 || password.length < 3) { errEl.textContent = 'Min 3 characters zaroori hai.'; return; }
+  errEl.textContent = 'Connecting...';
+  const uname = username.toLowerCase();
+  try {
+    const res = await fetch('/api/auth', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ action: authMode, username, password, profile: defaultProfile(username, uname), history: [] })
+    });
+    const data = await res.json();
+    if (!data.ok) { errEl.textContent = data.msg; return; }
+    profile = data.profile; matchHistory = data.history || [];
+    session = { isGuest: false, username: uname, password };
+    localStorage.setItem('indoor_players_session_v7', JSON.stringify(session));
+    saveLocalAccount(uname, password, profile, matchHistory);
+    finishAuth();
+  } catch {
+    const accs = JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
+    if (authMode === 'register') {
+      if (accs[uname]) { errEl.textContent = 'Username already taken.'; return; }
+      profile = defaultProfile(username, uname); matchHistory = []; saveLocalAccount(uname, password, profile, matchHistory);
+    } else {
+      if (!accs[uname] || accs[uname].password !== password) { errEl.textContent = 'Galat username ya password!'; return; }
+      profile = accs[uname].profile; matchHistory = accs[uname].history || [];
+    }
+    session = { isGuest: false, username: uname, password };
+    localStorage.setItem('indoor_players_session_v7', JSON.stringify(session));
+    finishAuth();
+  }
+}
+
+function continueAsGuest() {
+  session = { isGuest: true, username: 'guest' };
+  localStorage.setItem('indoor_players_session_v7', JSON.stringify(session));
+  profile = JSON.parse(localStorage.getItem('indoor_players_guest_prof') || JSON.stringify(defaultProfile('Guest', 'guest')));
+  matchHistory = JSON.parse(localStorage.getItem('indoor_players_guest_hist') || '[]');
+  finishAuth();
+}
+
+function finishAuth() {
+  document.getElementById('authOverlay').classList.remove('show');
+  updateProfileUI(); renderHistory(); syncPresence();
+  // Auto-join if opened via WhatsApp ?room=CODE link
+  if (urlRoomCode && socket) {
+    socket.emit('joinRoom', { code: urlRoomCode.toUpperCase(), playerName: profile.name });
+    window.history.replaceState({}, '', window.location.pathname);
+  }
+}
+
+function logoutAccount() {
+  closeSheet('profileSheet'); localStorage.removeItem('indoor_players_session_v7'); session = null;
+  document.getElementById('authUser').value = ''; document.getElementById('authPass').value = '';
+  document.getElementById('authError').textContent = ''; document.getElementById('authOverlay').classList.add('show');
+}
+function saveLocalAccount(uname, password, prof, hist) {
+  const accs = JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
+  accs[uname] = { password, profile: prof, history: hist };
+  localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(accs));
+}
+function saveProfile() {
+  if (!session || session.isGuest) {
+    localStorage.setItem('indoor_players_guest_prof', JSON.stringify(profile));
+    localStorage.setItem('indoor_players_guest_hist', JSON.stringify(matchHistory));
+  } else {
+    saveLocalAccount(session.username, session.password, profile, matchHistory);
+    fetch('/api/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: session.username, password: session.password, profile, history: matchHistory }) }).catch(() => {});
+  }
+  updateProfileUI(); syncPresence();
+}
+
+/* =========================================================
+   1. SOUND, HAPTICS, CONFETTI, SHOP & LEADERBOARD
 ========================================================= */
 let hapticOn = true, showMoveHints = true, coachEnabled = true;
 function vibrate(ms = 18) { if (hapticOn && navigator.vibrate) navigator.vibrate(ms); }
@@ -734,6 +895,7 @@ const SoundFX = (() => {
     move() { noise(0.05, 700, 0.25); tone(165, 'triangle', 0.055, 0.16); vibrate(12); },
     capture() { noise(0.08, 1250, 0.38); tone(220, 'sawtooth', 0.07, 0.15); vibrate(25); },
     check() { tone(660, 'sine', 0.16, 0.2); tone(880, 'sine', 0.2, 0.2, 0.08); vibrate([30,30,30]); },
+    alert() { tone(587, 'sine', 0.14, 0.22); tone(880, 'sine', 0.18, 0.22, 0.1); vibrate([30,40,30]); },
     clack(i = 1) { noise(0.035, 1600, Math.min(0.4, 0.15 * i)); tone(320 + Math.random()*80, 'triangle', 0.04, Math.min(0.2, 0.1 * i)); },
     pocket() { tone(240, 'sine', 0.12, 0.22); tone(140, 'sine', 0.15, 0.22, 0.07); vibrate(25); },
     dice() { for (let i = 0; i < 4; i++) noise(0.03, 900 + i*200, 0.2, i * 0.06); vibrate(15); },
@@ -749,54 +911,42 @@ const SoundFX = (() => {
 function launchConfetti() {
   const cvs = document.getElementById('confettiCanvas'), ctx = cvs.getContext('2d');
   cvs.width = window.innerWidth; cvs.height = window.innerHeight;
-  const parts = Array.from({ length: 70 }, () => ({
-    x: Math.random() * cvs.width, y: -20 - Math.random() * 120, vx: Math.random() * 4 - 2, vy: 3 + Math.random() * 4,
-    c: ['#81b64c','#facc15','#38bdf8','#ef4444','#a855f7'][Math.floor(Math.random()*5)], s: 6 + Math.random() * 6
-  }));
+  const parts = Array.from({ length: 70 }, () => ({ x: Math.random()*cvs.width, y: -20-Math.random()*120, vx: Math.random()*4-2, vy: 3+Math.random()*4, c: ['#81b64c','#facc15','#38bdf8','#ef4444','#a855f7'][Math.floor(Math.random()*5)], s: 6+Math.random()*6 }));
   let f = 0;
-  (function step() {
-    ctx.clearRect(0, 0, cvs.width, cvs.height);
-    parts.forEach(p => { p.x += p.vx; p.y += p.vy; ctx.fillStyle = p.c; ctx.fillRect(p.x, p.y, p.s, p.s); });
-    if (++f < 110) requestAnimationFrame(step); else ctx.clearRect(0, 0, cvs.width, cvs.height);
-  })();
+  (function step() { ctx.clearRect(0,0,cvs.width,cvs.height); parts.forEach(p=>{p.x+=p.vx;p.y+=p.vy;ctx.fillStyle=p.c;ctx.fillRect(p.x,p.y,p.s,p.s);}); if(++f<110) requestAnimationFrame(step); else ctx.clearRect(0,0,cvs.width,cvs.height); })();
 }
+function showFloatingEmoji(emoji) { const el = document.createElement('div'); el.className = 'float-emoji'; el.textContent = emoji; document.body.appendChild(el); setTimeout(() => el.remove(), 1450); }
 
-function showFloatingEmoji(emoji) {
-  const el = document.createElement('div'); el.className = 'float-emoji'; el.textContent = emoji;
-  document.body.appendChild(el); setTimeout(() => el.remove(), 1450);
+async function openLeaderboard() {
+  openSheet('leaderboardSheet');
+  const box = document.getElementById('leaderboardList');
+  box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">Loading Top Players...</div>`;
+  try {
+    const list = await (await fetch('/api/leaderboard')).json();
+    if (!list.length) { box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">No registered players yet. Create an account to rank #1!</div>`; return; }
+    box.innerHTML = list.map((p, i) => `
+      <div class="lobby-player">
+        <div style="display:flex; align-items:center; gap:10px;">
+          <strong style="width:22px; color:${i<3?'#ca8a04':'var(--muted)'};">#${i+1}</strong>
+          <span style="font-size:1.4rem;">${p.avatar}</span>
+          <div><strong>${p.flag} ${p.name}</strong><div style="font-size:0.72rem;color:var(--muted);">Wins: ${p.wins} • 🪙 ${p.coins}</div></div>
+        </div>
+        <strong style="color:var(--accent-dark);">ELO ${p.elo}</strong>
+      </div>
+    `).join('');
+  } catch { box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:16px;">Leaderboard requires online server.</div>`; }
 }
 
 const SHOP_DATA = {
-  strikers: [
-    { id: 'gold', name: 'Classic', icon: '🟡', color: '#facc15', price: 0 },
-    { id: 'neon', name: 'Neon Cyan', icon: '🔵', color: '#00f0ff', price: 200 },
-    { id: 'fire', name: 'Fire Red', icon: '🔴', color: '#f97316', price: 350 }
-  ],
-  dice: [
-    { id: 'classic', name: 'Classic', icon: '🎲', cls: '', price: 0 },
-    { id: 'gold', name: 'Royal Gold', icon: '🟨', cls: 'gold-dice', price: 250 },
-    { id: 'neon', name: 'Cyber Neon', icon: '💠', cls: 'neon-dice', price: 400 }
-  ],
-  avatars: [
-    { id: '🧑', name: 'Player', icon: '🧑', price: 0 },
-    { id: '👑', name: 'King', icon: '👑', price: 150 },
-    { id: '🥷', name: 'Ninja', icon: '🥷', price: 300 }
-  ]
+  strikers: [{ id:'gold', name:'Classic', icon:'🟡', color:'#facc15', price:0 }, { id:'neon', name:'Neon Cyan', icon:'🔵', color:'#00f0ff', price:200 }, { id:'fire', name:'Fire Red', icon:'🔴', color:'#f97316', price:350 }],
+  dice: [{ id:'classic', name:'Classic', icon:'🎲', cls:'', price:0 }, { id:'gold', name:'Royal Gold', icon:'🟨', cls:'gold-dice', price:250 }, { id:'neon', name:'Cyber Neon', icon:'💠', cls:'neon-dice', price:400 }],
+  avatars: [{ id:'🧑', name:'Player', icon:'🧑', price:0 }, { id:'👑', name:'King', icon:'👑', price:150 }, { id:'🥷', name:'Ninja', icon:'🥷', price:300 }]
 };
-
-const PROFILE_KEY = 'indoor_players_v6_profile';
-const HISTORY_KEY = 'indoor_players_v6_history';
-let profile = JSON.parse(localStorage.getItem(PROFILE_KEY) || JSON.stringify({
-  name: 'Player', bio: 'Future Grandmaster', flag: '🇮🇳',
-  elo: 800, coins: 500, xp: 20, streak: 0, bestStreak: 0, matches: 0, wins: 0, puzzles: 0, lastDaily: '',
-  owned: ['gold', 'classic', '🧑'], eqStriker: 'gold', eqDice: 'classic', eqAvatar: '🧑'
-}));
-
-function saveProfile() { localStorage.setItem(PROFILE_KEY, JSON.stringify(profile)); updateProfileUI(); }
 
 function openProfileSheet() {
   document.getElementById('profAvatarBig').textContent = profile.eqAvatar;
   document.getElementById('profDisplayTitle').textContent = `${profile.flag} ${profile.name}`;
+  document.getElementById('profUsernameTag').textContent = `@${profile.username || 'guest'}`;
   document.getElementById('profDisplayBio').textContent = profile.bio;
   document.getElementById('profNameInput').value = profile.name;
   document.getElementById('profBioInput').value = profile.bio;
@@ -807,14 +957,11 @@ function openProfileSheet() {
   document.getElementById('stBestStreak').textContent = profile.bestStreak;
   openSheet('profileSheet');
 }
-
 function saveUserProfile() {
   profile.name = document.getElementById('profNameInput').value.trim() || 'Player';
   profile.bio = document.getElementById('profBioInput').value.trim() || 'Indoor Players Member';
   profile.flag = document.getElementById('profFlagSelect').value;
-  SoundFX.move();
-  saveProfile();
-  closeSheet('profileSheet');
+  SoundFX.move(); saveProfile(); closeSheet('profileSheet');
 }
 
 function updateProfileUI() {
@@ -835,13 +982,7 @@ function updateProfileUI() {
   ['ludoDiceBtn', 'snlDiceBtn'].forEach(id => document.getElementById(id).className = `dice-btn ${dObj.cls}`);
   renderShop(); renderBadges();
 }
-
-function claimDaily() {
-  const today = new Date().toDateString(); if (profile.lastDaily === today) return;
-  profile.lastDaily = today; profile.coins += 150; profile.xp += 25;
-  SoundFX.coin(); launchConfetti(); saveProfile();
-}
-
+function claimDaily() { const today = new Date().toDateString(); if (profile.lastDaily === today) return; profile.lastDaily = today; profile.coins += 150; profile.xp += 25; SoundFX.coin(); launchConfetti(); saveProfile(); }
 function renderShop() {
   const drawCat = (list, elId, eqKey) => {
     document.getElementById(elId).innerHTML = list.map(it => {
@@ -849,45 +990,45 @@ function renderShop() {
       return `<div class="shop-item ${eq?'equipped':''}" onclick="buyOrEquip('${it.id}',${it.price},'${eqKey}')"><div class="si-icon">${it.icon}</div><div class="si-name">${it.name}</div><div class="si-price">${eq?'Equipped ✓':owned?'Equip':'🪙 '+it.price}</div></div>`;
     }).join('');
   };
-  drawCat(SHOP_DATA.strikers, 'shopStrikers', 'eqStriker');
-  drawCat(SHOP_DATA.dice, 'shopDice', 'eqDice');
-  drawCat(SHOP_DATA.avatars, 'shopAvatars', 'eqAvatar');
+  drawCat(SHOP_DATA.strikers, 'shopStrikers', 'eqStriker'); drawCat(SHOP_DATA.dice, 'shopDice', 'eqDice'); drawCat(SHOP_DATA.avatars, 'shopAvatars', 'eqAvatar');
 }
 function buyOrEquip(id, price, eqKey) {
   if (profile.owned.includes(id)) { profile[eqKey] = id; SoundFX.move(); saveProfile(); return; }
   if (profile.coins < price) { alert('Not enough coins!'); return; }
   profile.coins -= price; profile.owned.push(id); profile[eqKey] = id; SoundFX.coin(); saveProfile();
 }
-
 function renderBadges() {
   const badges = [
-    { ic: '🏆', title: 'First Victory', desc: 'Win your first match', ok: profile.wins >= 1 },
-    { ic: '🔥', title: 'On Fire', desc: 'Reach a 3-win streak', ok: profile.bestStreak >= 3 },
-    { ic: '🧩', title: 'Puzzle Solver', desc: 'Solve a Daily Chess Puzzle', ok: profile.puzzles >= 1 },
-    { ic: '🛒', title: 'Shopaholic', desc: 'Buy an item from the Shop', ok: profile.owned.length > 3 }
+    { ic:'🏆', title:'First Victory', desc:'Win your first match', ok:profile.wins>=1 },
+    { ic:'🔥', title:'On Fire', desc:'Reach a 3-win streak', ok:profile.bestStreak>=3 },
+    { ic:'🧩', title:'Puzzle Solver', desc:'Solve a Daily Chess Puzzle', ok:profile.puzzles>=1 },
+    { ic:'🛒', title:'Shopaholic', desc:'Buy an item from the Shop', ok:profile.owned.length>3 }
   ];
   document.getElementById('achieveList').innerHTML = badges.map(b => `<div class="badge-row ${b.ok?'':'locked'}"><div style="font-size:1.8rem;">${b.ic}</div><div style="flex:1;"><strong>${b.title}</strong><div style="font-size:0.75rem;color:var(--muted);">${b.desc}</div></div><span style="font-size:0.75rem;font-weight:800;color:${b.ok?'#16a34a':'var(--muted)'};">${b.ok?'Unlocked':'Locked'}</span></div>`).join('');
 }
 
 function saveHistory(gameName, opponent, resultLabel, resultType) {
-  const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]');
-  list.unshift({ gameName, opponent, resultLabel, resultType, date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) });
-  localStorage.setItem(HISTORY_KEY, JSON.stringify(list.slice(0, 25))); renderHistory();
+  matchHistory.unshift({ gameName, opponent, resultLabel, resultType, date: new Date().toLocaleDateString(undefined, { month: 'short', day: 'numeric' }) });
+  matchHistory = matchHistory.slice(0, 25); saveProfile(); renderHistory();
 }
 function renderHistory() {
-  const list = JSON.parse(localStorage.getItem(HISTORY_KEY) || '[]'), box = document.getElementById('homeHistoryList');
-  if (!list.length) { box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:10px;font-size:0.78rem;">No matches yet. Play a game!</div>`; return; }
-  box.innerHTML = list.map(i => `<div class="history-item"><div><strong>${i.gameName}</strong> • ${i.opponent}<div style="font-size:0.68rem;color:var(--muted);">${i.date}</div></div><span class="res-badge res-${i.resultType}">${i.resultLabel}</span></div>`).join('');
+  const box = document.getElementById('homeHistoryList');
+  if (!matchHistory.length) { box.innerHTML = `<div style="text-align:center;color:var(--muted);padding:10px;font-size:0.78rem;">No matches yet. Play a game!</div>`; return; }
+  box.innerHTML = matchHistory.map(i => `<div class="history-item"><div><strong>${i.gameName}</strong> • ${i.opponent}<div style="font-size:0.68rem;color:var(--muted);">${i.date}</div></div><span class="res-badge res-${i.resultType}">${i.resultLabel}</span></div>`).join('');
 }
-document.getElementById('clearHistoryBtn').onclick = () => { localStorage.removeItem(HISTORY_KEY); renderHistory(); };
+document.getElementById('clearHistoryBtn').onclick = () => { matchHistory = []; saveProfile(); renderHistory(); };
 
 function openSheet(id) { document.getElementById(id).classList.add('show'); }
 function closeSheet(id) { document.getElementById(id).classList.remove('show'); }
 function backdropClose(e, id) { if (e.target.id === id) closeSheet(id); }
 function showView(viewId) { stopCarromLoop(); clearInterval(clockInterval); document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById(viewId).classList.add('active'); }
-function goHome() { if (chessMode === 'online' && socket && onlineRoomCode) { socket.emit('leaveRoom'); onlineRoomCode = null; } showView('homeView'); renderHistory(); }
+function goHome() {
+  if (socket) socket.emit('cancelQuickMatch');
+  if (chessMode === 'online' && socket && onlineRoomCode) { socket.emit('leaveRoom'); onlineRoomCode = null; }
+  showView('homeView'); renderHistory();
+}
 
-function showGameOver(title, sub, icon, isWin, gameName, oppName, resType, replayFn) {
+function showGameOver(title, sub, icon, isWin, gameName, oppName, resType, replayFn, isChess = false) {
   profile.matches++;
   if (isWin) {
     SoundFX.win(); launchConfetti(); profile.coins += 50; profile.xp += 35; profile.streak++; profile.wins++;
@@ -902,16 +1043,22 @@ function showGameOver(title, sub, icon, isWin, gameName, oppName, resType, repla
   document.getElementById('gameOverIcon').textContent = icon;
   document.getElementById('gameOverTitle').textContent = title;
   document.getElementById('gameOverSub').textContent = sub;
-  document.getElementById('playAgainBtn').onclick = () => { closeSheet('gameOverModal'); replayFn(); };
+  document.getElementById('showBoardBtn').style.display = isChess ? 'block' : 'none';
+  const playBtn = document.getElementById('playAgainBtn');
+  if (isChess && chessMode === 'online' && socket && onlineRoomCode) {
+    playBtn.textContent = 'Rematch ⚔️';
+    playBtn.onclick = () => { socket.emit('requestRematch', { code: onlineRoomCode }); playBtn.textContent = 'Sent...'; };
+  } else {
+    playBtn.textContent = 'Play Again';
+    playBtn.onclick = () => { closeSheet('gameOverModal'); replayFn(); };
+  }
   openSheet('gameOverModal'); saveHistory(gameName, oppName, title, resType);
 }
+function reopenGameOverIfEnded() { if (chessEnded) openSheet('gameOverModal'); }
 
 /* Settings Bindings */
 document.getElementById('settingsThemeSelect').onchange = e => document.body.setAttribute('data-theme', e.target.value);
-document.getElementById('darkModeToggle').onchange = e => {
-  document.body.setAttribute('data-mode', e.target.checked ? 'dark' : 'light');
-  document.querySelector('meta[name="theme-color"]').setAttribute('content', e.target.checked ? '#161512' : '#f1f2f4');
-};
+document.getElementById('darkModeToggle').onchange = e => { document.body.setAttribute('data-mode', e.target.checked ? 'dark' : 'light'); document.querySelector('meta[name="theme-color"]').setAttribute('content', e.target.checked ? '#161512' : '#f1f2f4'); };
 document.getElementById('coachToggle').onchange = e => { coachEnabled = e.target.checked; document.getElementById('coachBar').style.display = coachEnabled ? 'flex' : 'none'; };
 document.getElementById('pieces3DToggle').onchange = e => document.getElementById('boardWrap').classList.toggle('pieces-3d', e.target.checked);
 document.getElementById('coordsToggle').onchange = e => document.getElementById('boardWrap').classList.toggle('hide-coords', !e.target.checked);
@@ -921,28 +1068,177 @@ document.getElementById('hapticToggle').onchange = e => hapticOn = e.target.chec
 document.getElementById('soundSettingToggle').onchange = e => SoundFX.setEnabled(e.target.checked);
 
 /* =========================================================
-   1. CHESS + LIVE COACH + DAILY PUZZLES
+   2. EASY ONLINE HUB (QUICK MATCH + CHALLENGE + CODE)
 ========================================================= */
-let prevEval = 0;
-function setCoachMsg(msg) {
-  document.getElementById('coachText').innerHTML = `<strong>Coach Arjun:</strong> ${msg}`;
+let socket = null, onlineRoomCode = null, onlineReady = false, oppOnlineName = 'Friend', onlineLobby = [];
+
+function syncPresence() {
+  if (socket) socket.emit('registerPresence', { name: profile.name, flag: profile.flag, avatar: profile.eqAvatar, elo: profile.elo });
 }
 
+function openOnlineSheet(tab = 'quick') {
+  document.getElementById('onlineErrorMsg').textContent = '';
+  document.getElementById('quickMatchStatus').textContent = '';
+  switchOnlineTab(tab);
+  openSheet('onlineSheet');
+}
+
+function switchOnlineTab(tab) {
+  ['quick', 'lobby', 'code'].forEach(t => {
+    document.getElementById(`ot${t[0].toUpperCase()+t.slice(1)}`).classList.toggle('active', t === tab);
+    document.getElementById(`onlineTab${t[0].toUpperCase()+t.slice(1)}`).style.display = t === tab ? 'block' : 'none';
+  });
+  if (tab === 'lobby') renderOnlineLobby();
+}
+
+function renderOnlineLobby() {
+  const box = document.getElementById('onlineLobbyList');
+  const others = onlineLobby.filter(p => socket && p.id !== socket.id);
+  if (!others.length) {
+    box.innerHTML = `<div style="text-align:center; color:var(--muted); padding:18px; font-size:0.8rem;">Abhi koi aur player online nahi hai. Quick Match ya WhatsApp Link share karo!</div>`;
+    return;
+  }
+  box.innerHTML = others.map(p => `
+    <div class="lobby-player">
+      <div style="display:flex; align-items:center; gap:9px;">
+        <span style="font-size:1.4rem;">${p.avatar}</span>
+        <div><strong>${p.flag} ${p.name}</strong><div style="font-size:0.7rem;color:var(--muted);">ELO ${p.elo} • ${p.inGame?'In Match':'Free 🟢'}</div></div>
+      </div>
+      <button class="primary" ${p.inGame?'disabled style="opacity:0.45;"':''} onclick="sendChallenge('${p.id}')">Challenge ⚔️</button>
+    </div>
+  `).join('');
+}
+
+function startQuickMatch() {
+  if (!socket) return;
+  const tc = parseInt(document.getElementById('onlineTimeSelect').value, 10);
+  socket.emit('quickMatch', { timeControl: tc });
+}
+
+function sendChallenge(toId) {
+  if (!socket) return;
+  const tc = parseInt(document.getElementById('onlineTimeSelect').value, 10);
+  socket.emit('sendChallenge', { toId, timeControl: tc });
+  document.getElementById('onlineErrorMsg').style.color = 'var(--accent-dark)';
+  document.getElementById('onlineErrorMsg').textContent = 'Challenge request bhej di gayi! Wait karo...';
+}
+
+if (typeof io !== 'undefined') {
+  socket = io();
+  socket.on('connect', syncPresence);
+  socket.on('onlineCount', c => { document.getElementById('onlineCount').textContent = c; });
+  socket.on('onlineList', list => { onlineLobby = list; renderOnlineLobby(); });
+
+  socket.on('quickMatchWaiting', () => {
+    document.getElementById('quickMatchStatus').textContent = '🔍 Searching for online opponent...';
+  });
+
+  // Incoming Challenge Popup (Accept / Decline)
+  socket.on('incomingChallenge', ({ fromId, fromName, fromFlag, fromAvatar, fromElo, timeControl }) => {
+    SoundFX.alert();
+    document.getElementById('chAvatar').textContent = fromAvatar || '⚔️';
+    document.getElementById('chText').textContent = `${fromFlag} ${fromName} (ELO ${fromElo}) ne aapko Chess match ke liye challenge kiya hai!`;
+    document.getElementById('acceptChallengeBtn').onclick = () => { closeSheet('challengeModal'); socket.emit('respondChallenge', { fromId, accept: true, timeControl }); };
+    document.getElementById('declineChallengeBtn').onclick = () => { closeSheet('challengeModal'); socket.emit('respondChallenge', { fromId, accept: false }); };
+    openSheet('challengeModal');
+  });
+
+  socket.on('challengeDeclined', ({ byName }) => {
+    document.getElementById('onlineErrorMsg').style.color = '#dc2626';
+    document.getElementById('onlineErrorMsg').textContent = `${byName} ne challenge decline kar diya.`;
+  });
+
+  // Direct Match Start (Quick Match or Accepted Challenge)
+  socket.on('directMatchStart', ({ code, color, timeControl, opponentName }) => {
+    onlineRoomCode = code; humanColor = color; flipped = color === 'b'; onlineReady = true;
+    timeLimit = timeControl; oppOnlineName = opponentName;
+    closeSheet('onlineSheet'); closeSheet('challengeModal');
+    launchChess('online', true);
+    document.getElementById('activeRoomCode').textContent = code;
+    SoundFX.alert();
+    startClock();
+  });
+
+  socket.on('roomCreated', ({ code, color, timeControl }) => {
+    onlineRoomCode = code; humanColor = color; flipped = false; onlineReady = false; timeLimit = timeControl; oppOnlineName = 'Waiting...';
+    closeSheet('onlineSheet'); launchChess('online', true);
+    document.getElementById('activeRoomCode').textContent = code; openSheet('chatSheet');
+  });
+  socket.on('roomJoined', ({ code, color, timeControl, opponentName }) => {
+    onlineRoomCode = code; humanColor = color; flipped = true; onlineReady = true; timeLimit = timeControl; oppOnlineName = opponentName;
+    closeSheet('onlineSheet'); launchChess('online', true);
+    document.getElementById('activeRoomCode').textContent = code; startClock();
+  });
+  socket.on('opponentJoined', ({ opponentName }) => { onlineReady = true; oppOnlineName = opponentName; closeSheet('chatSheet'); updateChessBars(); startClock(); });
+  socket.on('opponentMove', m => executeChessMove(m, true));
+  socket.on('emojiReaction', ({ emoji }) => showFloatingEmoji(emoji));
+  socket.on('chatMessage', ({ sender, text }) => addChat(sender, text));
+  socket.on('opponentResigned', () => { chessEnded = true; clearInterval(clockInterval); showGameOver('You Win!', `${oppOnlineName} resigned.`, '🏆', true, '♛ Chess', oppOnlineName, 'win', goHome, true); });
+  socket.on('roomError', msg => { document.getElementById('onlineErrorMsg').style.color = '#dc2626'; document.getElementById('onlineErrorMsg').textContent = msg; });
+
+  // Draw Offer & Rematch
+  socket.on('drawOffered', () => {
+    SoundFX.alert();
+    document.getElementById('coTitle').textContent = 'Draw Offer!';
+    document.getElementById('coSub').textContent = `${oppOnlineName} ne Draw offer kiya hai. Kya aap accept karoge?`;
+    document.getElementById('coAcceptBtn').onclick = () => { closeSheet('confirmOnlineModal'); socket.emit('respondDraw', { code: onlineRoomCode, accept: true }); };
+    document.getElementById('coDeclineBtn').onclick = () => { closeSheet('confirmOnlineModal'); socket.emit('respondDraw', { code: onlineRoomCode, accept: false }); };
+    openSheet('confirmOnlineModal');
+  });
+  socket.on('drawResult', ({ accept }) => {
+    if (accept) { chessEnded = true; clearInterval(clockInterval); showGameOver('Draw!', 'Agreed Draw.', '🤝', false, '♛ Chess', oppOnlineName, 'draw', goHome, true); }
+    else addChat('System', 'Draw offer declined.');
+  });
+  socket.on('rematchRequested', () => {
+    SoundFX.alert();
+    document.getElementById('coTitle').textContent = 'Rematch Request!';
+    document.getElementById('coSub').textContent = `${oppOnlineName} dobara khelna chahta hai!`;
+    document.getElementById('coAcceptBtn').onclick = () => { closeSheet('confirmOnlineModal'); socket.emit('respondRematch', { code: onlineRoomCode, accept: true }); };
+    document.getElementById('coDeclineBtn').onclick = () => { closeSheet('confirmOnlineModal'); socket.emit('respondRematch', { code: onlineRoomCode, accept: false }); };
+    openSheet('confirmOnlineModal');
+  });
+  socket.on('rematchStart', () => {
+    closeSheet('gameOverModal'); closeSheet('confirmOnlineModal');
+    humanColor = humanColor === 'w' ? 'b' : 'w'; flipped = humanColor === 'b';
+    launchChess('online', true); startClock();
+  });
+}
+
+document.getElementById('offerDrawBtn').onclick = () => {
+  if (chessMode === 'online' && socket && onlineRoomCode && !chessEnded) {
+    socket.emit('offerDraw', { code: onlineRoomCode });
+    addChat('System', 'Draw offer bheja gaya.'); closeSheet('chatSheet');
+  }
+};
+document.getElementById('waInviteBtn').onclick = () => {
+  const joinUrl = `${window.location.origin}${window.location.pathname}?room=${onlineRoomCode}`;
+  const msg = encodeURIComponent(`Aao Indoor Players par live Chess khelein! ♛\nDirect Join Link: ${joinUrl}\nYa Room Code daalo: *${onlineRoomCode}*`);
+  window.open(`https://wa.me/?text=${msg}`, '_blank');
+};
+document.getElementById('createRoomBtn').onclick = () => { if (socket) socket.emit('createRoom', { playerName: profile.name, timeControl: parseInt(document.getElementById('onlineTimeSelect').value, 10) }); };
+document.getElementById('joinRoomBtn').onclick = () => { if (socket) socket.emit('joinRoom', { code: document.getElementById('joinCodeInput').value.trim().toUpperCase(), playerName: profile.name }); };
+document.getElementById('sendChatBtn').onclick = () => { const inp = document.getElementById('chatInput'); if (socket && onlineRoomCode && inp.value.trim()) { socket.emit('chatMessage', { code: onlineRoomCode, sender: profile.name, text: inp.value }); inp.value = ''; } };
+function sendEmoji(emoji) { showFloatingEmoji(emoji); if (chessMode === 'online' && socket && onlineRoomCode) socket.emit('emojiReaction', { code: onlineRoomCode, emoji }); }
+function sendQuickChat(text) { if (chessMode === 'online' && socket && onlineRoomCode) socket.emit('chatMessage', { code: onlineRoomCode, sender: profile.name, text }); else addChat(profile.name, text); }
+function addChat(s, t) { const d = document.createElement('div'); d.className = 'chat-msg'; d.innerHTML = `<strong>${s}:</strong> ${t}`; const b = document.getElementById('chatBox'); b.appendChild(d); b.scrollTop = b.scrollHeight; }
+
+/* =========================================================
+   3. CHESS ENGINE, COACH & PUZZLES
+========================================================= */
+let prevEval = 0;
+function setCoachMsg(msg) { document.getElementById('coachText').innerHTML = `<strong>Coach Arjun:</strong> ${msg}`; }
 function coachAnalyzeMove(move, newEval) {
   if (!coachEnabled || chessMode === 'puzzle') return;
   const moveNum = Math.ceil(game.history().length / 2);
-  const isPlayerMove = (chessMode === 'friend') || (move.color === humanColor);
-  if (!isPlayerMove) return;
-
+  if (chessMode !== 'friend' && move.color !== humanColor) return;
   const diff = (move.color === 'w' ? 1 : -1) * (newEval - prevEval);
   if (game.in_check()) setCoachMsg('Zabardast Check! Opponent ke King par pressure banao! 🔥');
-  else if (move.flags.includes('k') || move.flags.includes('q')) setCoachMsg('Great Castling! Ab aapka King bilkul safe hai. 🛡️');
-  else if (diff >= 250) setCoachMsg('Brilliant move! Aapne bahut bada material advantage le liya! 🌟');
-  else if (diff <= -250) setCoachMsg('Careful! Is move me piece risk me hai — Undo karke dobara check kar sakte ho.');
-  else if (move.captured) setCoachMsg('Nice capture! Board par apna control strong rakho.');
-  else if (moveNum <= 4) setCoachMsg('Good opening! Apne Knights aur Bishops ko jaldi develop karo.');
-  else if (moveNum === 6) setCoachMsg('Tip: King ki safety ke liye jald se jald Castle karne ka socho.');
-  else setCoachMsg('Solid move! Center squares aur opponent ki threats par dhyan rakho.');
+  else if (move.flags.includes('k') || move.flags.includes('q')) setCoachMsg('Great Castling! King safe ho gaya. 🛡️');
+  else if (diff >= 250) setCoachMsg('Brilliant move! Bada material advantage le liya! 🌟');
+  else if (diff <= -250) setCoachMsg('Careful! Is move me piece risk me hai.');
+  else if (move.captured) setCoachMsg('Nice capture! Board par control strong rakho.');
+  else if (moveNum <= 4) setCoachMsg('Good opening! Knights aur Bishops ko develop karo.');
+  else setCoachMsg('Solid move! Center squares aur threats par dhyan rakho.');
 }
 
 const PUZZLES = [
@@ -951,16 +1247,13 @@ const PUZZLES = [
   { fen: '5rk1/5ppp/8/8/8/5N2/5PPP/4R1K1 w - - 0 1', sol: 'e1e8', hint: 'Checkmate on the 8th rank!' }
 ];
 let activePuzzle = null;
-
 function startDailyPuzzle() {
   activePuzzle = PUZZLES[Math.floor(Math.random() * PUZZLES.length)];
   chessMode = 'puzzle'; showView('chessView');
-  document.getElementById('roomCodeBanner').style.display = 'none';
-  document.getElementById('onlineChatRow').style.display = 'none';
+  document.getElementById('roomCodeBanner').style.display = 'none'; document.getElementById('onlineChatRow').style.display = 'none';
   game.load(activePuzzle.fen); chessEnded = false; selectedSq = null; lastMove = null; hintSquares = []; humanColor = 'w'; flipped = false;
   clearInterval(clockInterval); renderChessBoard();
-  document.getElementById('statusText').textContent = '🧩 Daily Puzzle';
-  setCoachMsg(activePuzzle.hint + ' Tap "Coach Hint" agar help chahiye!');
+  document.getElementById('statusText').textContent = '🧩 Daily Puzzle'; setCoachMsg(activePuzzle.hint);
 }
 
 const StockfishBridge = (() => {
@@ -968,11 +1261,7 @@ const StockfishBridge = (() => {
   try {
     const blob = new Blob([`importScripts('https://cdnjs.cloudflare.com/ajax/libs/stockfish.js/10.0.2/stockfish.js');`], { type: 'application/javascript' });
     worker = new Worker(URL.createObjectURL(blob));
-    worker.onmessage = (e) => {
-      const l = typeof e.data === 'string' ? e.data : '';
-      if (l === 'uciok') ready = true;
-      if (l.startsWith('bestmove') && resolver) { const u = l.split(' ')[1]; const fn = resolver; resolver = null; fn(u !== '(none)' ? u : null); }
-    };
+    worker.onmessage = (e) => { const l = typeof e.data === 'string' ? e.data : ''; if (l === 'uciok') ready = true; if (l.startsWith('bestmove') && resolver) { const u = l.split(' ')[1]; const fn = resolver; resolver = null; fn(u !== '(none)' ? u : null); } };
     worker.postMessage('uci');
   } catch {}
   return {
@@ -990,12 +1279,12 @@ const StockfishBridge = (() => {
 })();
 
 const CHAMPIONS = [
-  { id: 'sindarov', name: 'Javokhir Sindarov', flag: '🇺🇿', elo: 2782, title: '2026 World Champ', level: 6 },
-  { id: 'gukesh', name: 'Gukesh Dommaraju', flag: '🇮🇳', elo: 2710, title: '18th World Champ', level: 5 },
-  { id: 'carlsen', name: 'Magnus Carlsen', flag: '🇳🇴', elo: 2831, title: '5x World Champ', level: 6 },
-  { id: 'kasparov', name: 'Garry Kasparov', flag: '🇷🇺', elo: 2851, title: '13th World Champ', level: 6 },
-  { id: 'anand', name: 'Viswanathan Anand', flag: '🇮🇳', elo: 2817, title: '5x World Champ', level: 5 },
-  { id: 'fischer', name: 'Bobby Fischer', flag: '🇺🇸', elo: 2785, title: '11th World Champ', level: 6 }
+  { id:'sindarov', name:'Javokhir Sindarov', flag:'🇺🇿', elo:2782, title:'2026 World Champ', level:6 },
+  { id:'gukesh', name:'Gukesh Dommaraju', flag:'🇮🇳', elo:2710, title:'18th World Champ', level:5 },
+  { id:'carlsen', name:'Magnus Carlsen', flag:'🇳🇴', elo:2831, title:'5x World Champ', level:6 },
+  { id:'kasparov', name:'Garry Kasparov', flag:'🇷🇺', elo:2851, title:'13th World Champ', level:6 },
+  { id:'anand', name:'Viswanathan Anand', flag:'🇮🇳', elo:2817, title:'5x World Champ', level:5 },
+  { id:'fischer', name:'Bobby Fischer', flag:'🇺🇸', elo:2785, title:'11th World Champ', level:6 }
 ];
 
 const UNICODE = { w:{p:'♙',n:'♘',b:'♗',r:'♖',q:'♕',k:'♔'}, b:{p:'♟',n:'♞',b:'♝',r:'♜',q:'♛',k:'♚'} };
@@ -1004,39 +1293,6 @@ const game = new Chess();
 let chessMode = 'robot', selectedChamp = CHAMPIONS[0], humanColor = 'w', flipped = false;
 let selectedSq = null, lastMove = null, hintSquares = [], aiThinking = false, pendingPromo = null, chessEnded = false;
 let timeLimit = 300, clocks = { w: 300, b: 300 }, clockInterval = null;
-let socket = null, onlineRoomCode = null, onlineReady = false, oppOnlineName = 'Friend';
-
-if (typeof io !== 'undefined') {
-  socket = io();
-  socket.on('roomCreated', ({ code, color, timeControl }) => {
-    onlineRoomCode = code; humanColor = color; flipped = false; onlineReady = false; timeLimit = timeControl; oppOnlineName = 'Waiting...';
-    closeSheet('onlineSheet'); launchChess('online', true);
-    document.getElementById('activeRoomCode').textContent = code; openSheet('chatSheet');
-  });
-  socket.on('roomJoined', ({ code, color, timeControl, opponentName }) => {
-    onlineRoomCode = code; humanColor = color; flipped = true; onlineReady = true; timeLimit = timeControl; oppOnlineName = opponentName;
-    closeSheet('onlineSheet'); launchChess('online', true);
-    document.getElementById('activeRoomCode').textContent = code; startClock();
-  });
-  socket.on('opponentJoined', ({ opponentName }) => { onlineReady = true; oppOnlineName = opponentName; closeSheet('chatSheet'); updateChessBars(); startClock(); });
-  socket.on('opponentMove', m => executeChessMove(m, true));
-  socket.on('emojiReaction', ({ emoji }) => showFloatingEmoji(emoji));
-  socket.on('chatMessage', ({ sender, text }) => addChat(sender, text));
-  socket.on('opponentResigned', () => showGameOver('You Win!', `${oppOnlineName} resigned.`, '🏆', true, '♛ Chess', oppOnlineName, 'win', goHome));
-  socket.on('roomError', msg => document.getElementById('onlineErrorMsg').textContent = msg);
-}
-
-function sendEmoji(emoji) { showFloatingEmoji(emoji); if (chessMode === 'online' && socket && onlineRoomCode) socket.emit('emojiReaction', { code: onlineRoomCode, emoji }); }
-function sendQuickChat(text) { if (chessMode === 'online' && socket && onlineRoomCode) socket.emit('chatMessage', { code: onlineRoomCode, sender: profile.name, text }); else addChat(profile.name, text); }
-document.getElementById('waInviteBtn').onclick = () => {
-  const msg = encodeURIComponent(`Aao Indoor Players par Chess khelein! ♛\nRoom Code: *${onlineRoomCode}*\nLink: ${window.location.href}`);
-  window.open(`https://wa.me/?text=${msg}`, '_blank');
-};
-function openOnlineSheet() { if (!socket) document.getElementById('onlineServerNote').textContent = 'Run "npm start" for live online rooms.'; openSheet('onlineSheet'); }
-document.getElementById('createRoomBtn').onclick = () => { if (socket) socket.emit('createRoom', { playerName: profile.name, timeControl: 300 }); };
-document.getElementById('joinRoomBtn').onclick = () => { if (socket) socket.emit('joinRoom', { code: document.getElementById('joinCodeInput').value.trim().toUpperCase(), playerName: profile.name }); };
-document.getElementById('sendChatBtn').onclick = () => { const inp = document.getElementById('chatInput'); if (socket && onlineRoomCode && inp.value.trim()) { socket.emit('chatMessage', { code: onlineRoomCode, sender: profile.name, text: inp.value }); inp.value = ''; } };
-function addChat(s, t) { const d = document.createElement('div'); d.className = 'chat-msg'; d.innerHTML = `<strong>${s}:</strong> ${t}`; const b = document.getElementById('chatBox'); b.appendChild(d); b.scrollTop = b.scrollHeight; }
 
 function launchChess(m, skipReset = false) {
   chessMode = m; activePuzzle = null; prevEval = 0; showView('chessView');
@@ -1044,12 +1300,18 @@ function launchChess(m, skipReset = false) {
   document.getElementById('onlineChatRow').style.display = m === 'online' ? 'flex' : 'none';
   document.getElementById('undoBtn').disabled = m === 'online';
   game.reset(); chessEnded = false; selectedSq = null; lastMove = null; hintSquares = []; aiThinking = false;
-  if (!skipReset) { humanColor = 'w'; flipped = false; timeLimit = parseInt(document.getElementById('timeSelect').value, 10); }
+  if (!skipReset) {
+    const sideChoice = document.getElementById('sideSelect').value;
+    humanColor = m === 'friend' ? 'w' : (sideChoice === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : sideChoice);
+    flipped = humanColor === 'b';
+    timeLimit = parseInt(document.getElementById('timeSelect').value, 10);
+  }
   clocks = { w: timeLimit, b: timeLimit };
   document.getElementById('chatBox').innerHTML = ''; document.getElementById('evalFill').style.width = '50%';
-  setCoachMsg('Center control (e4/d4) se shuruat karo. All the best!');
+  setCoachMsg(`Aap ${humanColor === 'w' ? 'White' : 'Black'} side se khel rahe ho. All the best!`);
   if (m !== 'online') startClock();
   renderChessBoard();
+  if ((m === 'robot' || m === 'champion') && humanColor === 'b') triggerChessAI();
 }
 
 function startClock() {
@@ -1057,7 +1319,7 @@ function startClock() {
   clockInterval = setInterval(() => {
     if (chessEnded || game.game_over() || (chessMode === 'online' && !onlineReady)) return;
     const t = game.turn(); clocks[t]--; updateChessBars();
-    if (clocks[t] <= 0) { chessEnded = true; clearInterval(clockInterval); const win = chessMode === 'friend' || t !== humanColor; showGameOver(win?'You Win!':'Time Out', 'Match decided on clock', win?'⏱️':'⌛', win, '♛ Chess', getChessOpp(), win?'win':'loss', () => launchChess(chessMode)); }
+    if (clocks[t] <= 0) { chessEnded = true; clearInterval(clockInterval); const win = chessMode === 'friend' || t !== humanColor; showGameOver(win?'You Win!':'Time Out', 'Match decided on clock', win?'⏱️':'⌛', win, '♛ Chess', getChessOpp(), win?'win':'loss', () => launchChess(chessMode), true); }
   }, 1000);
 }
 function getChessOpp() {
@@ -1088,7 +1350,6 @@ function renderChessBoard(animMove = null) {
   const hints = showMoveHints && selectedSq ? new Set(game.moves({ square: selectedSq, verbose: true }).map(m => m.to)) : new Set();
   let checkSq = null;
   if (game.in_check()) board.forEach((row, r) => row.forEach((p, c) => { if (p && p.type === 'k' && p.color === game.turn()) checkSq = 'abcdefgh'[c] + (8 - r); }));
-
   for (let i = 0; i < 64; i++) {
     const r = flipped ? 7 - Math.floor(i / 8) : Math.floor(i / 8), c = flipped ? 7 - (i % 8) : (i % 8);
     const sq = 'abcdefgh'[c] + (8 - r), p = board[r][c];
@@ -1106,15 +1367,14 @@ function renderChessBoard(animMove = null) {
     boardEl.appendChild(el);
   }
   if (animMove) {
-    const fEl = boardEl.querySelector(`[data-sq="${animMove.from}"]`), tEl = boardEl.querySelector(`[data-sq="${animMove.to}"]`);
-    const pEl = tEl?.querySelector('.piece');
+    const fEl = boardEl.querySelector(`[data-sq="${animMove.from}"]`), tEl = boardEl.querySelector(`[data-sq="${animMove.to}"]`), pEl = tEl?.querySelector('.piece');
     if (fEl && tEl && pEl) { const fr = fEl.getBoundingClientRect(), tr = tEl.getBoundingClientRect(); pEl.style.transition = 'none'; pEl.style.transform = `translate(${fr.left - tr.left}px,${fr.top - tr.top}px) scale(1.1)`; pEl.offsetHeight; pEl.style.transition = 'transform 0.2s ease'; pEl.style.transform = ''; }
     if (animMove.captured && tEl) { const fx = document.createElement('div'); fx.className = 'capture-fx'; tEl.appendChild(fx); setTimeout(() => fx.remove(), 400); }
   }
   const hist = game.history(), strip = document.getElementById('moveStrip');
   strip.innerHTML = hist.length ? hist.map((m, i) => (i%2===0 ? `<span class="m-num">${i/2+1}.</span>` : '') + `<span class="m-san">${m}</span>`).join('') : `<span style="color:var(--muted);">Tap or drag a piece</span>`;
   strip.scrollLeft = strip.scrollWidth;
-  if (chessMode !== 'puzzle') document.getElementById('statusText').textContent = aiThinking ? 'Engine Thinking...' : `${game.turn()==='w'?'White':'Black'} to move${game.in_check()?' • CHECK!':''}`;
+  if (chessMode !== 'puzzle') document.getElementById('statusText').textContent = chessEnded ? 'Match Ended (Tap for Result)' : aiThinking ? 'Engine Thinking...' : `${game.turn()==='w'?'White':'Black'} to move${game.in_check()?' • CHECK!':''}`;
   updateChessBars();
 }
 
@@ -1123,25 +1383,16 @@ function onChessPointerDown(e, sq) {
   if (chessMode === 'online' && (!onlineReady || game.turn() !== humanColor)) return;
   if ((chessMode === 'robot' || chessMode === 'champion') && game.turn() !== humanColor) return;
   if (selectedSq && selectedSq !== sq && tryChessMove(selectedSq, sq)) return;
-  const p = game.get(sq);
-  if (!p || p.color !== game.turn()) { selectedSq = null; renderChessBoard(); return; }
+  const p = game.get(sq); if (!p || p.color !== game.turn()) { selectedSq = null; renderChessBoard(); return; }
   selectedSq = sq; renderChessBoard();
   const sx = e.clientX, sy = e.clientY; let dragging = false, ghost = null;
-  const onM = ev => {
-    if (!dragging && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) { dragging = true; ghost = document.createElement('div'); ghost.className = `drag-ghost ${p.color}`; ghost.textContent = UNICODE[p.color][p.type]; document.body.appendChild(ghost); }
-    if (dragging && ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; }
-  };
-  const onU = ev => {
-    window.removeEventListener('pointermove', onM); window.removeEventListener('pointerup', onU);
-    if (ghost) ghost.remove();
-    if (dragging) { const tSq = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.sq')?.dataset.sq; if (tSq && tSq !== sq && tryChessMove(sq, tSq, true)) return; renderChessBoard(); }
-  };
+  const onM = ev => { if (!dragging && Math.hypot(ev.clientX - sx, ev.clientY - sy) > 6) { dragging = true; ghost = document.createElement('div'); ghost.className = `drag-ghost ${p.color}`; ghost.textContent = UNICODE[p.color][p.type]; document.body.appendChild(ghost); } if (dragging && ghost) { ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px'; } };
+  const onU = ev => { window.removeEventListener('pointermove', onM); window.removeEventListener('pointerup', onU); if (ghost) ghost.remove(); if (dragging) { const tSq = document.elementFromPoint(ev.clientX, ev.clientY)?.closest('.sq')?.dataset.sq; if (tSq && tSq !== sq && tryChessMove(sq, tSq, true)) return; renderChessBoard(); } };
   window.addEventListener('pointermove', onM); window.addEventListener('pointerup', onU);
 }
 
 function tryChessMove(from, to, skipAnim = false) {
-  const m = game.moves({ square: from, verbose: true }).find(x => x.to === to);
-  if (!m) return false;
+  const m = game.moves({ square: from, verbose: true }).find(x => x.to === to); if (!m) return false;
   if (m.flags.includes('p')) {
     pendingPromo = { from, to }; const c = document.getElementById('promoChoices'); c.innerHTML = '';
     ['q','r','b','n'].forEach(t => { const b = document.createElement('button'); b.className = 'promo-btn'; b.textContent = UNICODE[game.turn()][t]; b.onclick = () => { closeSheet('promoModal'); executeChessMove({ from: pendingPromo.from, to: pendingPromo.to, promotion: t }); }; c.appendChild(b); });
@@ -1153,33 +1404,18 @@ function tryChessMove(from, to, skipAnim = false) {
 function executeChessMove(cfg, fromRemote = false, skipAnim = false) {
   const m = game.move(cfg); if (!m) return;
   lastMove = m; selectedSq = null; hintSquares = [];
-  const newEval = evalChess();
-  coachAnalyzeMove(m, newEval);
-  prevEval = newEval;
-
-  const adv = Math.max(-10, Math.min(10, newEval / 100));
-  document.getElementById('evalFill').style.width = `${50 + (adv / 10) * 46}%`;
+  const newEval = evalChess(); coachAnalyzeMove(m, newEval); prevEval = newEval;
+  document.getElementById('evalFill').style.width = `${50 + (Math.max(-10, Math.min(10, newEval / 100)) / 10) * 46}%`;
   if (chessMode === 'online' && !fromRemote && socket && onlineRoomCode) socket.emit('makeMove', { code: onlineRoomCode, move: { from: m.from, to: m.to, promotion: m.promotion } });
   renderChessBoard(skipAnim ? null : m);
 
   if (chessMode === 'puzzle') {
-    if (game.in_checkmate() || (m.from + m.to) === activePuzzle.sol) {
-      profile.puzzles++; profile.coins += 50;
-      showGameOver('Puzzle Solved!', 'Brilliant Checkmate! (+100 🪙 total)', '🧩', true, '🧩 Puzzle', 'Daily', 'win', startDailyPuzzle);
-    } else {
-      SoundFX.lose(); setCoachMsg('Galat move! Dobara try karo ya Coach Hint use karo.');
-      setTimeout(() => { game.undo(); renderChessBoard(); }, 600);
-    }
+    if (game.in_checkmate() || (m.from + m.to) === activePuzzle.sol) { profile.puzzles++; profile.coins += 50; showGameOver('Puzzle Solved!', 'Brilliant Checkmate! (+100 🪙 total)', '🧩', true, '🧩 Puzzle', 'Daily', 'win', startDailyPuzzle, true); }
+    else { SoundFX.lose(); setCoachMsg('Galat move! Dobara try karo.'); setTimeout(() => { game.undo(); renderChessBoard(); }, 600); }
     return;
   }
-
-  if (game.in_checkmate()) {
-    chessEnded = true; clearInterval(clockInterval);
-    const win = chessMode === 'friend' || game.turn() !== humanColor;
-    showGameOver('Checkmate!', `${game.turn()==='w'?'Black':'White'} wins!`, win ? '🏆' : '♚', win, '♛ Chess', getChessOpp(), win ? 'win' : 'loss', () => launchChess(chessMode));
-    return;
-  }
-  if (game.in_draw()) { chessEnded = true; clearInterval(clockInterval); showGameOver('Draw!', 'Game Drawn.', '🤝', false, '♛ Chess', getChessOpp(), 'draw', () => launchChess(chessMode)); return; }
+  if (game.in_checkmate()) { chessEnded = true; clearInterval(clockInterval); renderChessBoard(); const win = chessMode === 'friend' || game.turn() !== humanColor; showGameOver('Checkmate!', `${game.turn()==='w'?'Black':'White'} wins!`, win?'🏆':'♚', win, '♛ Chess', getChessOpp(), win?'win':'loss', () => launchChess(chessMode), true); return; }
+  if (game.in_draw()) { chessEnded = true; clearInterval(clockInterval); renderChessBoard(); showGameOver('Draw!', 'Game Drawn.', '🤝', false, '♛ Chess', getChessOpp(), 'draw', () => launchChess(chessMode), true); return; }
   if (game.in_check()) SoundFX.check(); else if (m.captured) SoundFX.capture(); else SoundFX.move();
   if ((chessMode === 'robot' || chessMode === 'champion') && game.turn() !== humanColor) triggerChessAI();
 }
@@ -1190,31 +1426,22 @@ async function triggerChessAI() {
   let best = null;
   if (lvl >= 3 && StockfishBridge.isReady()) { const uci = await StockfishBridge.getMove(game.fen(), lvl); if (uci) best = { from: uci.slice(0,2), to: uci.slice(2,4), promotion: uci[4] || undefined }; }
   if (!best) { await new Promise(r => setTimeout(r, 220)); const ms = game.moves({ verbose: true }); if (ms.length) { const caps = ms.filter(x => x.captured); best = (lvl >= 2 && caps.length && Math.random() < 0.7) ? caps[0] : ms[Math.floor(Math.random() * ms.length)]; } }
-  aiThinking = false;
-  if (best && !chessEnded) executeChessMove(best);
+  aiThinking = false; if (best && !chessEnded) executeChessMove(best);
 }
 
 document.getElementById('hintBtn').onclick = async () => {
   if (aiThinking || chessEnded || chessMode === 'online') return;
-  let fromSq, toSq;
-  if (chessMode === 'puzzle' && activePuzzle) { fromSq = activePuzzle.sol.slice(0,2); toSq = activePuzzle.sol.slice(2,4); }
-  else {
-    const uci = StockfishBridge.isReady() ? await StockfishBridge.getMove(game.fen(), 4) : null;
-    if (uci) { fromSq = uci.slice(0,2); toSq = uci.slice(2,4); }
-    else { const ms = game.moves({ verbose: true }); if (ms.length) { fromSq = ms[0].from; toSq = ms[0].to; } }
-  }
-  if (fromSq && toSq) {
-    hintSquares = [fromSq, toSq];
-    setCoachMsg(`Blue highlight dekho! Apna piece <strong>${fromSq.toUpperCase()}</strong> se <strong>${toSq.toUpperCase()}</strong> par chalo!`);
-    renderChessBoard();
-  }
+  let f, t;
+  if (chessMode === 'puzzle' && activePuzzle) { f = activePuzzle.sol.slice(0,2); t = activePuzzle.sol.slice(2,4); }
+  else { const uci = StockfishBridge.isReady() ? await StockfishBridge.getMove(game.fen(), 4) : null; if (uci) { f = uci.slice(0,2); t = uci.slice(2,4); } else { const ms = game.moves({ verbose: true }); if (ms.length) { f = ms[0].from; t = ms[0].to; } } }
+  if (f && t) { hintSquares = [f, t]; setCoachMsg(`Piece ko <strong>${f.toUpperCase()}</strong> se <strong>${t.toUpperCase()}</strong> par chalo!`); renderChessBoard(); }
 };
 document.getElementById('flipBtn').onclick = () => { flipped = !flipped; renderChessBoard(); };
-document.getElementById('undoBtn').onclick = () => { if (!aiThinking && chessMode !== 'online') { game.undo(); if (chessMode !== 'friend' && chessMode !== 'puzzle') game.undo(); hintSquares = []; renderChessBoard(); } };
-document.getElementById('resignBtn').onclick = () => { if (chessEnded) return; chessEnded = true; clearInterval(clockInterval); if (chessMode === 'online' && socket && onlineRoomCode) socket.emit('resign', { code: onlineRoomCode, color: humanColor }); showGameOver('Resigned', 'You resigned.', '🏳️', false, '♛ Chess', getChessOpp(), 'loss', () => launchChess(chessMode)); };
+document.getElementById('undoBtn').onclick = () => { if (!aiThinking && chessMode !== 'online' && !chessEnded) { game.undo(); if (chessMode !== 'friend' && chessMode !== 'puzzle') game.undo(); hintSquares = []; renderChessBoard(); } };
+document.getElementById('resignBtn').onclick = () => { if (chessEnded) return; chessEnded = true; clearInterval(clockInterval); renderChessBoard(); if (chessMode === 'online' && socket && onlineRoomCode) socket.emit('resign', { code: onlineRoomCode, color: humanColor }); showGameOver('Resigned', 'You resigned.', '🏳️', false, '♛ Chess', getChessOpp(), 'loss', () => launchChess(chessMode), true); };
 
 /* =========================================================
-   2. LUDO KING, 3. SNAKE & LADDER, 4. CARROM, 5. TIC-TAC-TOE
+   4. LUDO KING, SNAKE & LADDER, CARROM, TIC-TAC-TOE
 ========================================================= */
 const LUDO_TRACK = [[6,1],[6,2],[6,3],[6,4],[6,5],[5,6],[4,6],[3,6],[2,6],[1,6],[0,6],[0,7],[0,8],[1,8],[2,8],[3,8],[4,8],[5,8],[6,9],[6,10],[6,11],[6,12],[6,13],[6,14],[7,14],[8,14],[8,13],[8,12],[8,11],[8,10],[8,9],[9,8],[10,8],[11,8],[12,8],[13,8],[14,8],[14,7],[14,6],[13,6],[12,6],[11,6],[10,6],[9,6],[8,5],[8,4],[8,3],[8,2],[8,1],[8,0],[7,0],[6,0]];
 const LUDO_HOMES = { red:[[7,1],[7,2],[7,3],[7,4],[7,5],[7,6]], green:[[1,7],[2,7],[3,7],[4,7],[5,7],[6,7]], yellow:[[7,13],[7,12],[7,11],[7,10],[7,9],[7,8]], blue:[[13,7],[12,7],[11,7],[10,7],[9,7],[8,7]] };
@@ -1415,7 +1642,14 @@ document.getElementById('champList').innerHTML = CHAMPIONS.map((c, idx) => `
     <span style="color:var(--accent);font-weight:800;">Play ›</span>
   </div>
 `).join('');
-updateProfileUI(); renderHistory();
+
+if (!session) document.getElementById('authOverlay').classList.add('show');
+else if (session.isGuest) continueAsGuest();
+else {
+  const accs = JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}');
+  if (accs[session.username]) { profile = accs[session.username].profile; matchHistory = accs[session.username].history || []; }
+  finishAuth();
+}
 </script>
 </body>
 </html>
