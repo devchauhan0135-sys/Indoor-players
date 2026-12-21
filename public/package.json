@@ -1,0 +1,13 @@
+{
+  "name": "grandmaster-chess-arena",
+  "version": "2.0.0",
+  "description": "Multiplayer Chess Arena with Stockfish AI, Animations, and World Champions",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5"
+  }
+}
