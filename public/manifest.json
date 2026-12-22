@@ -8,7 +8,7 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/4363/4363827.png",
+      "src": "logo.png",
       "sizes": "512x512",
       "type": "image/png"
     }
