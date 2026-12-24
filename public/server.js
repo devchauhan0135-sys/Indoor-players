@@ -78,8 +78,8 @@ app.get('/', (req, res) => {
 });
 
 const rooms = new Map();
-const onlinePlayers = new Map(); // socket.id -> { id, username, name, flag, avatar, elo, inGame }
-let quickQueue = []; // [{ id, gameType, timeControl }]
+const onlinePlayers = new Map();
+let quickQueue = [];
 
 function generateCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -101,7 +101,7 @@ function pairPlayers(p1Sock, p2Sock, gameType, timeControl) {
   rooms.set(code, {
     code,
     gameType: gameType || 'chess',
-    timeControl: timeControl ?? 300,
+    timeControl: timeControl ?? 600,
     players: { w: { id: p1Sock.id, name: p1.name }, b: { id: p2Sock.id, name: p2.name } }
   });
 
@@ -113,13 +113,24 @@ function pairPlayers(p1Sock, p2Sock, gameType, timeControl) {
   if (onlinePlayers.has(p2Sock.id)) onlinePlayers.get(p2Sock.id).inGame = true;
   broadcastOnline();
 
-  p1Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'w', timeControl: timeControl ?? 300, opponentName: p2.name });
-  p2Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'b', timeControl: timeControl ?? 300, opponentName: p1.name });
+  p1Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'w', timeControl: timeControl ?? 600, opponentName: p2.name });
+  p2Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'b', timeControl: timeControl ?? 600, opponentName: p1.name });
 }
 
 io.on('connection', (socket) => {
   onlinePlayers.set(socket.id, { id: socket.id, username: 'guest', name: 'Guest', flag: '🇮🇳', avatar: '🧑', elo: 800, inGame: false });
   broadcastOnline();
+
+  // Home Screen Global Chat
+  socket.on('globalChat', ({ sender, flag, avatar, text }) => {
+    if (!text || !text.trim()) return;
+    io.emit('globalChat', {
+      sender: sender || 'Player',
+      flag: flag || '🇮🇳',
+      avatar: avatar || '🧑',
+      text: text.trim().slice(0, 200)
+    });
+  });
 
   socket.on('registerPresence', (p) => {
     if (!p) return;
@@ -135,7 +146,6 @@ io.on('connection', (socket) => {
     broadcastOnline();
   });
 
-  // 1. Quick Match (Supports Chess, TTT, SnL, Ludo)
   socket.on('quickMatch', ({ gameType, timeControl }) => {
     const gt = gameType || 'chess';
     quickQueue = quickQueue.filter(q => q.id !== socket.id && io.sockets.sockets.has(q.id));
@@ -144,11 +154,11 @@ io.on('connection', (socket) => {
       const opp = quickQueue.splice(idx, 1)[0];
       const oppSock = io.sockets.sockets.get(opp.id);
       if (oppSock) {
-        pairPlayers(oppSock, socket, gt, opp.timeControl ?? timeControl ?? 300);
+        pairPlayers(oppSock, socket, gt, opp.timeControl ?? timeControl ?? 600);
         return;
       }
     }
-    quickQueue.push({ id: socket.id, gameType: gt, timeControl: timeControl ?? 300 });
+    quickQueue.push({ id: socket.id, gameType: gt, timeControl: timeControl ?? 600 });
     socket.emit('quickMatchWaiting', { gameType: gt });
   });
 
@@ -156,7 +166,6 @@ io.on('connection', (socket) => {
     quickQueue = quickQueue.filter(q => q.id !== socket.id);
   });
 
-  // 2. Direct Challenge (Request / Accept for any game)
   socket.on('sendChallenge', ({ toId, gameType, timeControl }) => {
     const target = io.sockets.sockets.get(toId);
     const from = onlinePlayers.get(socket.id);
@@ -169,7 +178,7 @@ io.on('connection', (socket) => {
       fromAvatar: from.avatar,
       fromElo: from.elo,
       gameType: gameType || 'chess',
-      timeControl: timeControl ?? 300
+      timeControl: timeControl ?? 600
     });
   });
 
@@ -180,24 +189,23 @@ io.on('connection', (socket) => {
       const me = onlinePlayers.get(socket.id);
       return fromSock.emit('challengeDeclined', { byName: me?.name || 'Player' });
     }
-    pairPlayers(fromSock, socket, gameType || 'chess', timeControl ?? 300);
+    pairPlayers(fromSock, socket, gameType || 'chess', timeControl ?? 600);
   });
 
-  // 3. Room Code (Supports all games)
   socket.on('createRoom', ({ playerName, gameType, timeControl }) => {
     const code = generateCode();
     const gt = gameType || 'chess';
     rooms.set(code, {
       code,
       gameType: gt,
-      timeControl: timeControl ?? 300,
+      timeControl: timeControl ?? 600,
       players: { w: { id: socket.id, name: playerName || 'Player 1' }, b: null }
     });
     socket.join(code);
     socket.data.roomCode = code; socket.data.color = 'w';
     if (onlinePlayers.has(socket.id)) onlinePlayers.get(socket.id).inGame = true;
     broadcastOnline();
-    socket.emit('roomCreated', { code, gameType: gt, color: 'w', timeControl: timeControl ?? 300 });
+    socket.emit('roomCreated', { code, gameType: gt, color: 'w', timeControl: timeControl ?? 600 });
   });
 
   socket.on('joinRoom', ({ code, playerName }) => {
@@ -216,7 +224,6 @@ io.on('connection', (socket) => {
     io.to(room.players.w.id).emit('opponentJoined', { opponentName: room.players.b.name });
   });
 
-  // In-game events (Chess + Generic Game Actions for TTT, SnL, Ludo)
   socket.on('makeMove', ({ code, move }) => socket.to(code).emit('opponentMove', move));
   socket.on('gameAction', ({ code, action }) => socket.to(code).emit('gameAction', action));
   socket.on('emojiReaction', ({ code, emoji }) => socket.to(code).emit('emojiReaction', { emoji }));
@@ -250,6 +257,10 @@ function handleDisconnect(socket, isFullDisconnect) {
   else if (onlinePlayers.has(socket.id)) onlinePlayers.get(socket.id).inGame = false;
   broadcastOnline();
 }
+
+const PORT = process.env.PORT || 3000;
+server.listen(PORT, () => console.log(`♛ Indoor Players v11 running on port ${PORT}`));
+
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log(`♛ Indoor Players v8 running on port ${PORT}`));
