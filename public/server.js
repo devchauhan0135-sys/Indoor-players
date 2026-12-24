@@ -22,6 +22,11 @@ function saveUsersDB() {
   try { fs.writeFileSync(USERS_FILE, JSON.stringify(usersDB, null, 2)); } catch {}
 }
 
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nAllow: /\nSitemap: https://indoor-players.onrender.com/sitemap.xml\n');
+});
+
 app.post('/api/auth', (req, res) => {
   const { action, username, password, profile, history } = req.body || {};
   const uname = (username || '').trim().toLowerCase();
@@ -53,11 +58,6 @@ app.post('/api/sync', (req, res) => {
   }
   res.json({ ok: false });
 });
-app.get('/robots.txt', (req, res) => {
-  res.type('text/plain');
-  res.send('User-agent: *\nAllow: /\nSitemap: https://indoor-players.onrender.com/sitemap.xml\n');
-});
-
 
 app.get('/api/leaderboard', (req, res) => {
   const list = Object.values(usersDB)
@@ -236,6 +236,13 @@ io.on('connection', (socket) => {
     io.to(code).emit('chatMessage', { sender, text: text.trim().slice(0, 200) });
   });
   socket.on('resign', ({ code, color }) => socket.to(code).emit('opponentResigned', { color }));
+
+  // Live Voice Call Signaling (WebRTC)
+  socket.on('rtcOffer', ({ code, offer, fromName }) => socket.to(code).emit('rtcOffer', { offer, fromName }));
+  socket.on('rtcAnswer', ({ code, answer }) => socket.to(code).emit('rtcAnswer', { answer }));
+  socket.on('rtcIce', ({ code, candidate }) => socket.to(code).emit('rtcIce', { candidate }));
+  socket.on('callEnd', ({ code }) => socket.to(code).emit('callEnd'));
+
   socket.on('offerDraw', ({ code }) => socket.to(code).emit('drawOffered'));
   socket.on('respondDraw', ({ code, accept }) => io.to(code).emit('drawResult', { accept }));
   socket.on('requestRematch', ({ code }) => socket.to(code).emit('rematchRequested'));
@@ -253,6 +260,7 @@ function handleDisconnect(socket, isFullDisconnect) {
   const code = socket.data.roomCode;
   if (code && rooms.has(code)) {
     socket.to(code).emit('opponentDisconnected');
+    socket.to(code).emit('callEnd');
     socket.leave(code);
     rooms.delete(code);
     socket.data.roomCode = null;
@@ -263,4 +271,4 @@ function handleDisconnect(socket, isFullDisconnect) {
 }
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`♛ Indoor Players v11 running on port ${PORT}`));
+server.listen(PORT, () => console.log(`♛ Indoor Players v12 running on port ${PORT}`));
