@@ -130,6 +130,12 @@
     .lobby-player button { padding: 6px 9px; font-size: 0.72rem; }
     .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
+    /* NETWORK SIGNAL BADGE */
+    .net-badge { font-size: 0.68rem; font-weight: 800; padding: 2px 6px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--border); margin-left: 5px; display: none; }
+    .net-badge.show { display: inline-flex; align-items: center; gap: 3px; }
+    .net-weak { color: #d97706; border-color: #f59e0b; background: rgba(245,158,11,0.12); }
+    .net-poor { color: #dc2626; border-color: #ef4444; background: rgba(239,68,68,0.12); }
+
     /* SHARED GAME HEADER & TOOLBAR */
     .game-topbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .status-pill { font-size: 0.78rem; font-weight: 800; background: var(--panel-2); padding: 5px 12px; border-radius: 999px; max-width: 58%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
@@ -139,7 +145,7 @@
     .emoji-bar { display: flex; justify-content: center; gap: 8px; padding: 4px 10px; background: var(--panel); border-top: 1px solid var(--border); flex-shrink: 0; }
     .emoji-btn { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 0.98rem; }
 
-    /* CHESS COACH, REVIEW & LARGE 1:1 CHESS.COM BOARD */
+    /* CHESS COACH, REVIEW & LARGE 1:1 BOARD */
     .coach-bar { display: flex; align-items: center; gap: 9px; padding: 5px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .coach-av { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
     .coach-bubble { flex: 1; background: var(--panel-2); border-radius: 10px; padding: 4px 10px; font-size: 0.73rem; line-height: 1.28; color: var(--text); }
@@ -158,7 +164,7 @@
     .player-bar { display: flex; justify-content: space-between; align-items: center; padding: 3px 12px; flex-shrink: 0; }
     .player-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
     .p-avatar { width: 28px; height: 28px; border-radius: 8px; background: var(--panel-2); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
-    .p-name { font-weight: 800; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-name { font-weight: 800; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; }
     .p-cap { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; min-height: 12px; }
     .clock { font-family: 'Courier New', monospace; font-size: 0.92rem; font-weight: 900; padding: 4px 8px; border-radius: 8px; background: var(--panel-2); color: var(--muted); min-width: 60px; text-align: center; }
     .clock.active { background: var(--text); color: var(--bg); }
@@ -166,7 +172,6 @@
     .eval-wrap { width: 100%; height: 5px; background: #262522; display: flex; overflow: hidden; flex-shrink: 0; }
     .eval-fill { height: 100%; width: 50%; background: #f3f3f3; transition: width 0.35s ease; }
 
-    /* Chess.com Style Large 1:1 Edge-to-Edge Board */
     .board-wrap {
       width: min(100vw, 512px, 59dvh);
       aspect-ratio: 1 / 1;
@@ -177,12 +182,8 @@
       touch-action: none;
       flex-shrink: 0;
     }
-    [data-theme="realwood"] .board-wrap {
-      background: url('/board-wood.jpg') center/cover no-repeat;
-      padding: 8.8%;
-    }
-    [data-theme="realwood"] .sq.light,
-    [data-theme="realwood"] .sq.dark { background: transparent; }
+    [data-theme="realwood"] .board-wrap { background: url('/board-wood.jpg') center/cover no-repeat; padding: 8.8%; }
+    [data-theme="realwood"] .sq.light, [data-theme="realwood"] .sq.dark { background: transparent; }
 
     .board { display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); width: 100%; height: 100%; }
     .sq { position: relative; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -220,6 +221,8 @@
     .skin-diamond .piece.b { color: #38bdf8; text-shadow: 0 2px 4px #000; }
     .skin-cyber .piece.w { color: #f0abfc; text-shadow: 0 2px 5px #a21caf, 0 0 3px #000; }
     .skin-cyber .piece.b { color: #c026d3; text-shadow: 0 2px 4px #000; }
+    .skin-obsidian .piece.w { color: #cbd5e1; text-shadow: 0 2px 5px #0f172a, 0 0 3px #000; }
+    .skin-obsidian .piece.b { color: #020617; text-shadow: 0 0 4px #38bdf8; }
     .pieces-3d .piece { transform: translateY(-2px) scale(1.06); filter: drop-shadow(0 5px 4px rgba(0,0,0,0.45)); }
     .drag-ghost { position: fixed; pointer-events: none; z-index: 999; font-size: 3.3rem; line-height: 1; transform: translate(-50%, -65%) scale(1.15); filter: drop-shadow(0 12px 14px rgba(0,0,0,0.5)); }
     .drag-ghost.w { color: #fff; text-shadow: 0 2px 4px #000; }
@@ -249,6 +252,7 @@
     .dice-btn.gold-dice { background: linear-gradient(145deg, #fef08a, #ca8a04); color: #422006; }
     .dice-btn.neon-dice { background: #0f172a; color: #00f0ff; border-color: #00f0ff; box-shadow: 0 0 14px rgba(0,240,255,0.6); }
     .dice-btn.fire-dice { background: linear-gradient(145deg, #fb923c, #dc2626); color: #fff; border-color: #fef08a; }
+    .dice-btn.diamond-dice { background: linear-gradient(145deg, #e0f2fe, #38bdf8); color: #0c4a6e; border-color: #fff; }
     .dice-btn.rolling { animation: diceShake 0.3s linear infinite; }
     @keyframes diceShake { 0% { transform: rotate(0deg) scale(1.1); } 25% { transform: rotate(-20deg); } 75% { transform: rotate(20deg); } 100% { transform: rotate(0deg); } }
 
@@ -381,7 +385,7 @@
       <div class="chess-hero">
         <div class="chess-hero-top">
           <div>
-            <span class="flagship-badge">★ Main Game • Live Voice Call + 10 Min</span>
+            <span class="flagship-badge">★ Main Game • Live Signal + Voice Call</span>
             <h1>Chess Arena</h1>
             <p>Stockfish God Level, World Champs & Live Rooms</p>
           </div>
@@ -448,13 +452,25 @@
     <div class="move-strip" id="moveStrip"></div>
     <div class="game-center">
       <div class="player-bar">
-        <div class="player-left"><div class="p-avatar" id="topAvatar">🤖</div><div><div class="p-name" id="topName">Opponent</div><div class="p-cap" id="topCaptured"></div></div></div>
+        <div class="player-left">
+          <div class="p-avatar" id="topAvatar">🤖</div>
+          <div>
+            <div class="p-name"><span id="topName">Opponent</span><span class="net-badge" id="oppNetBadge">🟢</span></div>
+            <div class="p-cap" id="topCaptured"></div>
+          </div>
+        </div>
         <div class="clock" id="topClock">10:00</div>
       </div>
       <div class="eval-wrap" id="evalBar"><div class="eval-fill" id="evalFill"></div></div>
       <div class="board-wrap" id="boardWrap"><div class="board" id="board"></div></div>
       <div class="player-bar">
-        <div class="player-left"><div class="p-avatar" id="bottomAvatar">🧑</div><div><div class="p-name" id="bottomName">You</div><div class="p-cap" id="bottomCaptured"></div></div></div>
+        <div class="player-left">
+          <div class="p-avatar" id="bottomAvatar">🧑</div>
+          <div>
+            <div class="p-name"><span id="bottomName">You</span><span class="net-badge" id="myNetBadge">🟢</span></div>
+            <div class="p-cap" id="bottomCaptured"></div>
+          </div>
+        </div>
         <div class="clock active" id="bottomClock">10:00</div>
       </div>
     </div>
@@ -562,6 +578,26 @@
 </div>
 
 <!-- ===================== SHEETS & MODALS ===================== -->
+
+<!-- APP PERMISSIONS SHEET -->
+<div class="sheet-backdrop" id="permSheet" onclick="backdropClose(event,'permSheet')">
+  <div class="sheet">
+    <div class="sheet-head"><h2>🔐 App Permissions</h2><button class="icon-btn" onclick="closeSheet('permSheet')">✕</button></div>
+    <p style="font-size:0.78rem; color:var(--muted); margin-bottom:12px;">Best online experience ke liye in permissions ko allow karo:</p>
+    <div class="lobby-player">
+      <div><strong>🎤 Microphone</strong><div style="font-size:0.72rem;color:var(--muted);">Live Voice Call ke liye</div></div>
+      <button class="primary" id="permMicBtn" onclick="requestMicPerm()">Allow</button>
+    </div>
+    <div class="lobby-player">
+      <div><strong>🔔 Notifications</strong><div style="font-size:0.72rem;color:var(--muted);">Match challenges & alerts ke liye</div></div>
+      <button class="primary" id="permNotifBtn" onclick="requestNotifPerm()">Allow</button>
+    </div>
+    <div class="lobby-player">
+      <div><strong>📱 Keep Screen Awake</strong><div style="font-size:0.72rem;color:var(--muted);">Match ke beech screen off na ho</div></div>
+      <button class="primary" id="permWakeBtn" onclick="requestWakePerm()">Enable</button>
+    </div>
+  </div>
+</div>
 
 <!-- HOME SCREEN GLOBAL CHAT -->
 <div class="sheet-backdrop" id="globalChatSheet" onclick="backdropClose(event,'globalChatSheet')">
@@ -772,6 +808,7 @@
 <div class="sheet-backdrop" id="settingsSheet" onclick="backdropClose(event,'settingsSheet')">
   <div class="sheet">
     <div class="sheet-head"><h2>⚙️ Pro Settings</h2><button class="icon-btn" onclick="closeSheet('settingsSheet')">✕</button></div>
+    <button class="primary" style="width:100%; margin-bottom:12px;" onclick="closeSheet('settingsSheet'); openSheet('permSheet');">🔐 Manage App Permissions</button>
     <div class="setting-row"><div><div class="setting-title">Chess Board Theme</div></div>
       <select id="settingsThemeSelect" style="width:165px; padding:7px;">
         <option value="tournament" selected>Tournament Green</option>
@@ -843,8 +880,8 @@ const GUEST_FIRST = ['Aarav','Kabir','Rohan','Vikram','Ananya','Zoya','Ishaan','
 const GUEST_LAST = ['Star','Pro','Ace','Nova','Bolt','Zen','Max','Spark','King','Hero'];
 
 let authMode = 'login';
-let session = JSON.parse(localStorage.getItem('indoor_players_session_v12') || 'null');
-const LOCAL_ACCOUNTS_KEY = 'indoor_players_accounts_v12';
+let session = JSON.parse(localStorage.getItem('indoor_players_session_v13') || 'null');
+const LOCAL_ACCOUNTS_KEY = 'indoor_players_accounts_v13';
 const urlRoomCode = new URLSearchParams(window.location.search).get('room');
 
 function defaultProfile(name, username) {
@@ -857,6 +894,29 @@ function defaultProfile(name, username) {
   };
 }
 let profile = defaultProfile('Aarav Star', 'aarav_star'), matchHistory = [];
+
+/* APP PERMISSIONS MANAGER */
+let wakeLock = null;
+async function requestMicPerm() {
+  try {
+    const s = await navigator.mediaDevices.getUserMedia({ audio: true });
+    s.getTracks().forEach(t => t.stop());
+    document.getElementById('permMicBtn').textContent = 'Allowed ✅';
+  } catch { alert('Microphone permission denied.'); }
+}
+async function requestNotifPerm() {
+  if (!('Notification' in window)) return alert('Browser notifications not supported.');
+  const res = await Notification.requestPermission();
+  document.getElementById('permNotifBtn').textContent = res === 'granted' ? 'Allowed ✅' : 'Denied ❌';
+}
+async function requestWakePerm() {
+  try {
+    if ('wakeLock' in navigator) {
+      wakeLock = await navigator.wakeLock.request('screen');
+      document.getElementById('permWakeBtn').textContent = 'Active ✅';
+    } else alert('Wake Lock not supported on this device.');
+  } catch { alert('Could not activate Wake Lock.'); }
+}
 
 function setAuthTab(m) {
   authMode = m;
@@ -878,7 +938,7 @@ async function submitAuth() {
     if (!data.ok) { errEl.textContent = data.msg; return; }
     profile = { ...defaultProfile(username, uname), ...data.profile }; matchHistory = data.history || [];
     session = { isGuest: false, username: uname, password };
-    localStorage.setItem('indoor_players_session_v12', JSON.stringify(session));
+    localStorage.setItem('indoor_players_session_v13', JSON.stringify(session));
     saveLocalAccount(uname, password, profile, matchHistory);
     finishAuth();
   } catch {
@@ -891,22 +951,22 @@ async function submitAuth() {
       profile = { ...defaultProfile(username, uname), ...accs[uname].profile }; matchHistory = accs[uname].history || [];
     }
     session = { isGuest: false, username: uname, password };
-    localStorage.setItem('indoor_players_session_v12', JSON.stringify(session));
+    localStorage.setItem('indoor_players_session_v13', JSON.stringify(session));
     finishAuth();
   }
 }
 
 function continueAsGuest() {
-  let savedGuest = JSON.parse(localStorage.getItem('indoor_players_guest_prof_v12') || 'null');
+  let savedGuest = JSON.parse(localStorage.getItem('indoor_players_guest_prof_v13') || 'null');
   if (!savedGuest) {
     const f = GUEST_FIRST[Math.floor(Math.random() * GUEST_FIRST.length)], l = GUEST_LAST[Math.floor(Math.random() * GUEST_LAST.length)];
     savedGuest = defaultProfile(`${f} ${l}`, `${f.toLowerCase()}_${l.toLowerCase()}`);
-    localStorage.setItem('indoor_players_guest_prof_v12', JSON.stringify(savedGuest));
+    localStorage.setItem('indoor_players_guest_prof_v13', JSON.stringify(savedGuest));
   }
   profile = { ...defaultProfile(savedGuest.name, savedGuest.username), ...savedGuest };
-  matchHistory = JSON.parse(localStorage.getItem('indoor_players_guest_hist_v12') || '[]');
+  matchHistory = JSON.parse(localStorage.getItem('indoor_players_guest_hist_v13') || '[]');
   session = { isGuest: true, username: profile.username };
-  localStorage.setItem('indoor_players_session_v12', JSON.stringify(session));
+  localStorage.setItem('indoor_players_session_v13', JSON.stringify(session));
   finishAuth();
 }
 
@@ -918,12 +978,12 @@ function finishAuth() {
     window.history.replaceState({}, '', window.location.pathname);
   }
 }
-function logoutAccount() { closeSheet('profileSheet'); localStorage.removeItem('indoor_players_session_v12'); session = null; document.getElementById('authUser').value = ''; document.getElementById('authPass').value = ''; document.getElementById('authError').textContent = ''; document.getElementById('authOverlay').classList.add('show'); }
+function logoutAccount() { closeSheet('profileSheet'); localStorage.removeItem('indoor_players_session_v13'); session = null; document.getElementById('authUser').value = ''; document.getElementById('authPass').value = ''; document.getElementById('authError').textContent = ''; document.getElementById('authOverlay').classList.add('show'); }
 function saveLocalAccount(u, p, prof, hist) { const a = JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}'); a[u] = { password: p, profile: prof, history: hist }; localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(a)); }
 function saveProfile() {
   if (!session || session.isGuest) {
-    localStorage.setItem('indoor_players_guest_prof_v12', JSON.stringify(profile));
-    localStorage.setItem('indoor_players_guest_hist_v12', JSON.stringify(matchHistory));
+    localStorage.setItem('indoor_players_guest_prof_v13', JSON.stringify(profile));
+    localStorage.setItem('indoor_players_guest_hist_v13', JSON.stringify(matchHistory));
   } else {
     saveLocalAccount(session.username, session.password, profile, matchHistory);
     fetch('/api/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: session.username, password: session.password, profile, history: matchHistory }) }).catch(() => {});
@@ -1013,20 +1073,23 @@ const SHOP_DATA = {
     { id:'emerald_p', name:'Emerald', icon:'💚', cls:'skin-emerald', price:400 },
     { id:'ruby_p', name:'Ruby Red', icon:'♦️', cls:'skin-ruby', price:500 },
     { id:'diamond_p', name:'Diamond', icon:'💎', cls:'skin-diamond', price:650 },
-    { id:'cyber_p', name:'Cyber Pink', icon:'🔮', cls:'skin-cyber', price:750 }
+    { id:'cyber_p', name:'Cyber Pink', icon:'🔮', cls:'skin-cyber', price:750 },
+    { id:'obsidian_p', name:'Obsidian', icon:'🖤', cls:'skin-obsidian', price:850 }
   ],
   strikers: [
     { id:'gold', name:'Classic', icon:'🟡', color:'#facc15', price:0 },
     { id:'neon', name:'Neon Cyan', icon:'🔵', color:'#00f0ff', price:200 },
     { id:'fire', name:'Fire Red', icon:'🔴', color:'#f97316', price:350 },
     { id:'galaxy', name:'Galaxy', icon:'🟣', color:'#a855f7', price:450 },
+    { id:'emerald_s', name:'Emerald', icon:'💚', color:'#10b981', price:550 },
     { id:'dragon', name:'Dragon Gold', icon:'🐉', color:'#eab308', price:600 }
   ],
   dice: [
     { id:'classic', name:'Classic', icon:'🎲', cls:'', price:0 },
     { id:'gold', name:'Royal Gold', icon:'🟨', cls:'gold-dice', price:250 },
     { id:'neon', name:'Cyber Neon', icon:'💠', cls:'neon-dice', price:400 },
-    { id:'fire_d', name:'Fire Dice', icon:'🔥', cls:'fire-dice', price:350 }
+    { id:'fire_d', name:'Fire Dice', icon:'🔥', cls:'fire-dice', price:350 },
+    { id:'diamond_d', name:'Diamond', icon:'💎', cls:'diamond-dice', price:500 }
   ],
   avatars: [
     { id:'🧑', name:'Player', icon:'🧑', price:0 },
@@ -1037,7 +1100,9 @@ const SHOP_DATA = {
     { id:'🧙‍♂️', name:'Wizard', icon:'🧙‍♂️', price:500 },
     { id:'👨‍🚀', name:'Astronaut', icon:'👨‍🚀', price:600 },
     { id:'🐉', name:'Dragon', icon:'🐉', price:750 },
-    { id:'🕵️', name:'Detective', icon:'🕵️', price:450 }
+    { id:'🐯', name:'Tiger', icon:'🐯', price:400 },
+    { id:'👽', name:'Alien', icon:'👽', price:550 },
+    { id:'🦊', name:'Fox', icon:'🦊', price:350 }
   ]
 };
 
@@ -1080,7 +1145,7 @@ function updateProfileUI() {
   const dObj = SHOP_DATA.dice.find(d => d.id === profile.eqDice) || SHOP_DATA.dice[0];
   ['ludoDiceBtn', 'snlDiceBtn'].forEach(id => document.getElementById(id).className = `dice-btn ${dObj.cls}`);
   const bw = document.getElementById('boardWrap');
-  bw.classList.remove('skin-gold', 'skin-emerald', 'skin-ruby', 'skin-diamond', 'skin-cyber');
+  bw.classList.remove('skin-gold', 'skin-emerald', 'skin-ruby', 'skin-diamond', 'skin-cyber', 'skin-obsidian');
   const pObj = SHOP_DATA.pieces.find(p => p.id === profile.eqPiece); if (pObj && pObj.cls) bw.classList.add(pObj.cls);
   renderShop(); renderBadges(); renderQuests();
 }
@@ -1111,7 +1176,7 @@ function openSheet(id) { document.getElementById(id).classList.add('show'); }
 function closeSheet(id) { document.getElementById(id).classList.remove('show'); }
 function backdropClose(e, id) { if (e.target.id === id) closeSheet(id); }
 function showView(viewId) { stopCarromLoop(); clearInterval(clockInterval); document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById(viewId).classList.add('active'); }
-function goHome() { endVoiceCall(true); if (socket) { socket.emit('cancelQuickMatch'); if (onlineRoomCode) { socket.emit('leaveRoom'); onlineRoomCode = null; } } showView('homeView'); renderHistory(); }
+function goHome() { endVoiceCall(true); if (socket) { socket.emit('cancelQuickMatch'); if (onlineRoomCode) { socket.emit('leaveRoom'); onlineRoomCode = null; } } updateNetBadges(false); showView('homeView'); renderHistory(); }
 
 function showGameOver(title, sub, icon, isWin, gameName, oppName, resType, replayFn, isChess = false) {
   profile.matches++;
@@ -1140,11 +1205,48 @@ document.getElementById('evalBarToggle').onchange = e => document.getElementById
 document.getElementById('hapticToggle').onchange = e => hapticOn = e.target.checked;
 document.getElementById('soundSettingToggle').onchange = e => SoundFX.setEnabled(e.target.checked);
 
-/* ONLINE HUB + GLOBAL CHAT + VOICE CALL (WebRTC) */
+/* ONLINE HUB + LIVE INTERNET CONNECTION MONITOR + VOICE CALL */
 let socket = null, onlineRoomCode = null, onlineReady = false, oppOnlineName = 'Friend', onlineLobby = [], myOnlineRole = 'w';
 let rtcPC = null, localStream = null, inCall = false;
 const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 const GAME_NAMES = { chess: '♛ Chess', ttt: '❌ Tic-Tac-Toe', snl: '🐍 Snake & Ladder', ludo: '🎲 Ludo' };
+
+function setNetBadge(elId, status, ping) {
+  const el = document.getElementById(elId); if (!el) return;
+  el.classList.remove('net-weak', 'net-poor');
+  if (status === 'good') { el.textContent = `🟢 ${ping}ms`; }
+  else if (status === 'weak') { el.textContent = `🟡 Weak (${ping}ms)`; el.classList.add('net-weak'); }
+  else { el.textContent = `🔴 Poor Net`; el.classList.add('net-poor'); }
+}
+function updateNetBadges(show) {
+  ['myNetBadge', 'oppNetBadge'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle('show', show);
+  });
+}
+
+setInterval(() => {
+  if (!socket || !onlineRoomCode) return;
+  if (!navigator.onLine) {
+    setNetBadge('myNetBadge', 'poor', 999);
+    return;
+  }
+  const t0 = Date.now();
+  let responded = false;
+  socket.emit('pingCheck', () => {
+    responded = true;
+    const ping = Date.now() - t0;
+    const status = ping < 180 ? 'good' : ping < 450 ? 'weak' : 'poor';
+    setNetBadge('myNetBadge', status, ping);
+    socket.emit('netStatus', { code: onlineRoomCode, status, ping });
+  });
+  setTimeout(() => {
+    if (!responded) {
+      setNetBadge('myNetBadge', 'poor', 999);
+      socket.emit('netStatus', { code: onlineRoomCode, status: 'poor', ping: 999 });
+    }
+  }, 2500);
+}, 4000);
 
 async function toggleVoiceCall() {
   if (chessMode !== 'online' || !onlineRoomCode) { alert('Voice Call sirf Online Match me chalta hai!'); return; }
@@ -1155,8 +1257,7 @@ async function toggleVoiceCall() {
     const offer = await rtcPC.createOffer();
     await rtcPC.setLocalDescription(offer);
     socket.emit('rtcOffer', { code: onlineRoomCode, offer, fromName: profile.name });
-    inCall = true;
-    document.getElementById('voiceCallBtn').textContent = '🔴';
+    inCall = true; document.getElementById('voiceCallBtn').textContent = '🔴';
     addChat('System', '📞 Calling opponent...');
   } catch { alert('Mic permission allow karo Voice Call ke liye!'); }
 }
@@ -1208,6 +1309,7 @@ document.getElementById('globalChatInput')?.addEventListener('keydown', e => { i
 function startOnlineGameByType(gt, code, color, timeControl, oppName, isReady) {
   onlineRoomCode = code; myOnlineRole = color; onlineReady = isReady; oppOnlineName = oppName;
   closeSheet('onlineSheet'); closeSheet('challengeModal');
+  updateNetBadges(gt === 'chess');
   if (gt === 'chess') { humanColor = color; flipped = color === 'b'; timeLimit = timeControl; launchChess('online', true); document.getElementById('activeRoomCode').textContent = code; if (isReady) startClock(); else openSheet('chatSheet'); }
   else if (gt === 'ttt') startTTT('online', color === 'w' ? 'X' : 'O');
   else if (gt === 'snl') startSnl('online', color === 'w' ? 0 : 1);
@@ -1219,6 +1321,11 @@ if (typeof io !== 'undefined') {
   socket.on('connect', syncPresence);
   socket.on('onlineCount', c => { document.getElementById('onlineCount').textContent = c; });
   socket.on('onlineList', list => { onlineLobby = list; renderOnlineLobby(); renderFriendsList(); });
+  socket.on('oppNetStatus', ({ status, ping }) => setNetBadge('oppNetBadge', status, ping));
+  socket.on('opponentDisconnected', () => {
+    setNetBadge('oppNetBadge', 'poor', 999);
+    document.getElementById('oppNetBadge').textContent = '🔴 Offline';
+  });
   socket.on('globalChat', ({ sender, flag, avatar, text }) => {
     const box = document.getElementById('globalChatBox'); if (!box) return;
     const d = document.createElement('div'); d.className = 'chat-msg';
@@ -1227,7 +1334,11 @@ if (typeof io !== 'undefined') {
   });
   socket.on('quickMatchWaiting', ({ gameType }) => { document.getElementById('quickMatchStatus').textContent = `🔍 Searching ${GAME_NAMES[gameType]} opponent...`; });
   socket.on('incomingChallenge', ({ fromId, fromName, fromUsername, fromFlag, fromAvatar, gameType, timeControl }) => {
-    SoundFX.alert(); document.getElementById('chAvatar').textContent = fromAvatar || '⚔️';
+    SoundFX.alert();
+    if ('Notification' in window && Notification.permission === 'granted') {
+      new Notification(`${GAME_NAMES[gameType]} Challenge!`, { body: `${fromName} ne aapko challenge kiya hai!` });
+    }
+    document.getElementById('chAvatar').textContent = fromAvatar || '⚔️';
     document.getElementById('chTitle').textContent = `${GAME_NAMES[gameType]} Challenge!`;
     document.getElementById('chText').textContent = `${fromFlag} ${fromName} (@${fromUsername}) ne aapko challenge kiya hai!`;
     document.getElementById('acceptChallengeBtn').onclick = () => { closeSheet('challengeModal'); socket.emit('respondChallenge', { fromId, accept: true, gameType, timeControl }); };
@@ -1276,7 +1387,7 @@ function sendEmoji(emoji) { showFloatingEmoji(emoji); if (socket && onlineRoomCo
 function sendQuickChat(text) { if (socket && onlineRoomCode) socket.emit('chatMessage', { code: onlineRoomCode, sender: profile.name, text }); else addChat(profile.name, text); }
 function addChat(s, t) { const d = document.createElement('div'); d.className = 'chat-msg'; d.innerHTML = `<strong>${s}:</strong> ${t}`; const b = document.getElementById('chatBox'); b.appendChild(d); b.scrollTop = b.scrollHeight; }
 
-/* CHESS MODULE (12 LEVELED PUZZLES + STOCKFISH + COACH) */
+/* CHESS MODULE (16 LEVELED PUZZLES + STOCKFISH + COACH) */
 let prevEval = 0, fogOfWar = false, reviewMoves = [], reviewIdx = 0;
 const reviewGame = new Chess();
 
@@ -1310,12 +1421,16 @@ const PUZZLES = [
   { level:'Hard 🔴', fen:'r4rk1/ppp2ppp/8/8/8/1B6/PPP2PPP/4R1K1 w - - 0 1', sol:'e1e8', hint:'[Hard] Pin & Back-Rank Sacrifice!' },
   { level:'Hard 🔴', fen:'5rk1/5p1p/5BpQ/8/8/8/6PP/6K1 w - - 0 1', sol:'h6g7', hint:'[Hard] Bishop + Queen Battery Mate!' },
   { level:'Hard 🔴', fen:'2kr3r/ppp2ppp/8/8/8/2Q5/PPP2PPP/2KR4 w - - 0 1', sol:'c3c7', hint:'[Hard] Queen Raid on c7!' },
-  { level:'Hard 🔴', fen:'r1b2rk1/pppp1ppp/8/4N3/2B5/8/PPPP1PPP/R1B1K2R w KQ - 0 1', sol:'c4f7', hint:'[Hard] Tactical Bishop Strike on f7!' }
+  { level:'Hard 🔴', fen:'r1b2rk1/pppp1ppp/8/4N3/2B5/8/PPPP1PPP/R1B1K2R w KQ - 0 1', sol:'c4f7', hint:'[Hard] Tactical Bishop Strike on f7!' },
+  { level:'Master 🟣', fen:'r5k1/5ppp/8/8/8/1Q6/5PPP/4R1K1 w - - 0 1', sol:'e1e8', hint:'[Master] Deflection Back-Rank Mate!' },
+  { level:'Master 🟣', fen:'5r1k/6pp/7N/8/8/8/5PPP/4R1K1 w - - 0 1', sol:'e1e8', hint:'[Master] Rook Pin & Mate Threat!' },
+  { level:'Master 🟣', fen:'r1bq1rk1/ppp2ppp/2n5/3p4/3P4/2PB1N2/PP3PPP/R1BQ1RK1 w - - 0 1', sol:'d3h7', hint:'[Master] Greek Gift Bishop Sacrifice on h7!' },
+  { level:'Master 🟣', fen:'6k1/3R1ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', sol:'d7d8', hint:'[Master] Double Rook Dominance!' }
 ];
 let activePuzzle = null, puzzleIdx = 0;
 function startDailyPuzzle() {
   activePuzzle = PUZZLES[puzzleIdx % PUZZLES.length]; puzzleIdx++;
-  chessMode = 'puzzle'; fogOfWar = false; showView('chessView'); document.getElementById('reviewBar').style.display = 'none';
+  chessMode = 'puzzle'; fogOfWar = false; updateNetBadges(false); showView('chessView'); document.getElementById('reviewBar').style.display = 'none';
   game.load(activePuzzle.fen); chessEnded = false; selectedSq = null; lastMove = null; hintSquares = []; humanColor = 'w'; flipped = false;
   clearInterval(clockInterval); renderChessBoard();
   document.getElementById('statusText').textContent = `🧩 ${activePuzzle.level} (${((puzzleIdx - 1) % PUZZLES.length) + 1}/${PUZZLES.length})`;
@@ -1345,6 +1460,7 @@ let timeLimit = 600, clocks = { w:600, b:600 }, clockInterval = null;
 
 function launchChess(m, skipReset = false) {
   chessMode = m; activePuzzle = null; prevEval = 0; showView('chessView');
+  updateNetBadges(m === 'online');
   document.getElementById('reviewBar').style.display = 'none';
   document.getElementById('roomCodeBanner').style.display = m === 'online' ? 'block' : 'none';
   document.getElementById('onlineChatRow').style.display = m === 'online' ? 'flex' : 'none';
