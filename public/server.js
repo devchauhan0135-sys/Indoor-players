@@ -260,7 +260,3 @@ function handleDisconnect(socket, isFullDisconnect) {
 
 const PORT = process.env.PORT || 3000;
 server.listen(PORT, () => console.log(`♛ Indoor Players v11 running on port ${PORT}`));
-
-
-const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`♛ Indoor Players v8 running on port ${PORT}`));
