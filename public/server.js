@@ -121,7 +121,6 @@ io.on('connection', (socket) => {
   onlinePlayers.set(socket.id, { id: socket.id, username: 'guest', name: 'Guest', flag: '🇮🇳', avatar: '🧑', elo: 800, inGame: false });
   broadcastOnline();
 
-  // Home Screen Global Chat
   socket.on('globalChat', ({ sender, flag, avatar, text }) => {
     if (!text || !text.trim()) return;
     io.emit('globalChat', {
