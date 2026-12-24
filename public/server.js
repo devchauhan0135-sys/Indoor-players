@@ -53,6 +53,11 @@ app.post('/api/sync', (req, res) => {
   }
   res.json({ ok: false });
 });
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nAllow: /\nSitemap: https://indoor-players.onrender.com/sitemap.xml\n');
+});
+
 
 app.get('/api/leaderboard', (req, res) => {
   const list = Object.values(usersDB)
