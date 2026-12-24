@@ -126,6 +126,12 @@ io.on('connection', (socket) => {
   onlinePlayers.set(socket.id, { id: socket.id, username: 'guest', name: 'Guest', flag: '🇮🇳', avatar: '🧑', elo: 800, inGame: false });
   broadcastOnline();
 
+  // Ping & Network Status Relay
+  socket.on('pingCheck', (cb) => { if (typeof cb === 'function') cb(); });
+  socket.on('netStatus', ({ code, status, ping }) => {
+    if (code) socket.to(code).emit('oppNetStatus', { status, ping });
+  });
+
   socket.on('globalChat', ({ sender, flag, avatar, text }) => {
     if (!text || !text.trim()) return;
     io.emit('globalChat', {
@@ -237,7 +243,6 @@ io.on('connection', (socket) => {
   });
   socket.on('resign', ({ code, color }) => socket.to(code).emit('opponentResigned', { color }));
 
-  // Live Voice Call Signaling (WebRTC)
   socket.on('rtcOffer', ({ code, offer, fromName }) => socket.to(code).emit('rtcOffer', { offer, fromName }));
   socket.on('rtcAnswer', ({ code, answer }) => socket.to(code).emit('rtcAnswer', { answer }));
   socket.on('rtcIce', ({ code, candidate }) => socket.to(code).emit('rtcIce', { candidate }));
@@ -271,4 +276,4 @@ function handleDisconnect(socket, isFullDisconnect) {
 }
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`♛ Indoor Players v12 running on port ${PORT}`));
+server.listen(PORT, () => console.log(`♛ Indoor Players v13 running on port ${PORT}`));
