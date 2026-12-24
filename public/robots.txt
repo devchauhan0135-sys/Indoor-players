@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://indoor-players.onrender.com/sitemap.xml
