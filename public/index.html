@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="theme-color" content="#f4f6f9" />
-  <meta name="description" content="Play Indoor Players online — Free Chess with Stockfish AI & Voice Coach, Ludo, Snake & Ladder, Carrom Pro, and Tic-Tac-Toe with friends!" />
+  <meta name="description" content="Play Indoor Players online — Free Chess with Stockfish AI & Voice Call, Ludo, Snake & Ladder, Carrom Pro, and Tic-Tac-Toe with friends!" />
   <meta name="robots" content="index, follow" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="icon" type="image/png" href="/logo.png" />
@@ -14,8 +14,8 @@
   <style>
     :root {
       --bg: #f4f6f9; --panel: #ffffff; --panel-2: #eef1f6;
-      --text: #15171c; --muted: #64748b; --accent: #7cb342; --accent-dark: #558b2f;
-      --accent-glow: rgba(124, 179, 66, 0.25);
+      --text: #15171c; --muted: #64748b; --accent: #81b64c; --accent-dark: #5d8a32;
+      --accent-glow: rgba(129, 182, 76, 0.25);
       --border: #e2e8f0; --sq-light: #eeeed2; --sq-dark: #769656;
       --sq-select: rgba(255, 255, 51, 0.55); --sq-last: rgba(246, 246, 105, 0.48);
       --sq-hint: rgba(0, 180, 255, 0.55);
@@ -25,8 +25,12 @@
       --bg: #121316; --panel: #1c1e24; --panel-2: #262932;
       --text: #f8fafc; --muted: #94a3b8; --border: #2f333f;
     }
+    [data-theme="tournament"] { --accent: #81b64c; --accent-dark: #5d8a32; --sq-light: #eeeed2; --sq-dark: #769656; }
     [data-theme="wood"] { --accent: #d4a359; --accent-dark: #a67c3d; --sq-light: #f0d9b5; --sq-dark: #b58863; }
-    [data-theme="tournament"] { --accent: #7cb342; --accent-dark: #558b2f; --sq-light: #eeeed2; --sq-dark: #769656; }
+    [data-theme="walnut"] { --accent: #8d5b4c; --accent-dark: #5c3a30; --sq-light: #e8cfa8; --sq-dark: #8b5a2b; }
+    [data-theme="purple"] { --accent: #8b5cf6; --accent-dark: #6d28d9; --sq-light: #f3e8ff; --sq-dark: #7e57c2; }
+    [data-theme="slate"] { --accent: #475569; --accent-dark: #1e293b; --sq-light: #e2e8f0; --sq-dark: #475569; }
+    [data-theme="coral"] { --accent: #f43f5e; --accent-dark: #be123c; --sq-light: #ffe4e6; --sq-dark: #e11d48; }
     [data-theme="neon"] { --accent: #00b8d9; --accent-dark: #008ca6; --sq-light: #2a3254; --sq-dark: #161b33; --sq-select: rgba(0,240,255,0.45); --sq-last: rgba(181,55,242,0.42); }
     [data-theme="marble"] { --accent: #c8a27a; --accent-dark: #9c7954; --sq-light: #e5e5e5; --sq-dark: #5c5f66; }
     [data-theme="ocean"] { --accent: #0ea5e9; --accent-dark: #0284c7; --sq-light: #dee3e6; --sq-dark: #6b8fa8; }
@@ -58,7 +62,7 @@
     .auth-tab { padding: 10px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--border); font-weight: 800; font-size: 0.86rem; cursor: pointer; }
     .auth-tab.active { background: var(--accent); color: #fff; border-color: var(--accent); }
 
-    /* HOME SCREEN (HEADER FIXED) */
+    /* HOME SCREEN */
     .home-header { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 10px 10px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .brand { font-size: 1.02rem; font-weight: 900; display: flex; align-items: center; gap: 4px; letter-spacing: -0.4px; white-space: nowrap; flex-shrink: 0; }
     .brand span { color: var(--accent); }
@@ -74,14 +78,13 @@
     .xp-bar { width: 100%; height: 6px; background: var(--panel-2); border-radius: 999px; overflow: hidden; margin-top: 5px; }
     .xp-fill { height: 100%; background: linear-gradient(90deg, var(--accent), #a3e635); width: 20%; transition: width 0.4s; }
 
-    /* CHESS HERO */
     .chess-hero {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       color: #ffffff; border: 2px solid var(--accent); border-radius: 20px; padding: 16px;
       box-shadow: 0 12px 28px rgba(15, 23, 42, 0.22); position: relative; flex-shrink: 0;
     }
     .chess-hero-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .flagship-badge { display: inline-block; font-size: 0.66rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 10px; border-radius: 999px; background: rgba(124, 179, 66, 0.28); color: #bef264; margin-bottom: 5px; }
+    .flagship-badge { display: inline-block; font-size: 0.66rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.8px; padding: 3px 10px; border-radius: 999px; background: rgba(129, 182, 76, 0.28); color: #bef264; margin-bottom: 5px; }
     .chess-hero h1 { font-size: 1.45rem; font-weight: 900; color: #fff; }
     .chess-hero p { font-size: 0.76rem; color: #cbd5e1; margin-top: 2px; }
     .hero-king { font-size: 3.3rem; color: #bef264; filter: drop-shadow(0 6px 14px rgba(0,0,0,0.4)); }
@@ -129,43 +132,43 @@
 
     /* SHARED GAME HEADER & TOOLBAR */
     .game-topbar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .status-pill { font-size: 0.78rem; font-weight: 800; background: var(--panel-2); padding: 5px 12px; border-radius: 999px; max-width: 66%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+    .status-pill { font-size: 0.78rem; font-weight: 800; background: var(--panel-2); padding: 5px 12px; border-radius: 999px; max-width: 58%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
     .game-toolbar { display: grid; grid-template-columns: repeat(5, 1fr); background: var(--panel); border-top: 1px solid var(--border); padding: 8px 4px calc(8px + env(safe-area-inset-bottom)); flex-shrink: 0; }
     .tool-btn { background: transparent; border: none; padding: 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; font-size: 0.65rem; color: var(--muted); }
     .tool-btn span { font-size: 1.15rem; color: var(--text); }
     .emoji-bar { display: flex; justify-content: center; gap: 8px; padding: 4px 10px; background: var(--panel); border-top: 1px solid var(--border); flex-shrink: 0; }
     .emoji-btn { background: var(--panel-2); border: 1px solid var(--border); border-radius: 999px; padding: 3px 9px; font-size: 0.98rem; }
 
-    /* CHESS COACH, REVIEW & 512x512 SQUARE BOARD */
-    .coach-bar { display: flex; align-items: center; gap: 9px; padding: 6px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
-    .coach-av { width: 30px; height: 30px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
-    .coach-bubble { flex: 1; background: var(--panel-2); border-radius: 10px; padding: 5px 10px; font-size: 0.74rem; line-height: 1.3; color: var(--text); }
+    /* CHESS COACH, REVIEW & LARGE 1:1 CHESS.COM BOARD */
+    .coach-bar { display: flex; align-items: center; gap: 9px; padding: 5px 12px; background: var(--panel); border-bottom: 1px solid var(--border); flex-shrink: 0; }
+    .coach-av { width: 28px; height: 28px; border-radius: 50%; background: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1rem; flex-shrink: 0; }
+    .coach-bubble { flex: 1; background: var(--panel-2); border-radius: 10px; padding: 4px 10px; font-size: 0.73rem; line-height: 1.28; color: var(--text); }
     .coach-bubble strong { color: var(--accent-dark); }
     [data-mode="dark"] .coach-bubble strong { color: var(--accent); }
 
     .review-bar { display: none; justify-content: center; align-items: center; gap: 10px; padding: 5px 12px; background: var(--panel-2); border-bottom: 1px solid var(--border); flex-shrink: 0; }
     .review-bar button { padding: 4px 12px; font-size: 0.85rem; }
 
-    .move-strip { display: flex; align-items: center; gap: 6px; padding: 4px 12px; overflow-x: auto; white-space: nowrap; flex-shrink: 0; scrollbar-width: none; font-family: 'Courier New', monospace; font-size: 0.76rem; min-height: 26px; }
+    .move-strip { display: flex; align-items: center; gap: 6px; padding: 3px 12px; overflow-x: auto; white-space: nowrap; flex-shrink: 0; scrollbar-width: none; font-family: 'Courier New', monospace; font-size: 0.74rem; min-height: 24px; }
     .move-strip::-webkit-scrollbar { display: none; }
     .m-num { color: var(--muted); margin-left: 4px; }
     .m-san { background: var(--panel); padding: 2px 6px; border-radius: 5px; font-weight: 700; }
 
     .game-center { flex: 1; display: flex; flex-direction: column; justify-content: center; width: 100%; overflow: hidden; }
-    .player-bar { display: flex; justify-content: space-between; align-items: center; padding: 4px 12px; flex-shrink: 0; }
+    .player-bar { display: flex; justify-content: space-between; align-items: center; padding: 3px 12px; flex-shrink: 0; }
     .player-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
-    .p-avatar { width: 30px; height: 30px; border-radius: 8px; background: var(--panel-2); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
-    .p-name { font-weight: 800; font-size: 0.84rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .p-cap { font-size: 0.74rem; color: var(--muted); letter-spacing: 1px; min-height: 13px; }
-    .clock { font-family: 'Courier New', monospace; font-size: 0.94rem; font-weight: 900; padding: 4px 8px; border-radius: 8px; background: var(--panel-2); color: var(--muted); min-width: 60px; text-align: center; }
+    .p-avatar { width: 28px; height: 28px; border-radius: 8px; background: var(--panel-2); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; flex-shrink: 0; }
+    .p-name { font-weight: 800; font-size: 0.82rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .p-cap { font-size: 0.72rem; color: var(--muted); letter-spacing: 1px; min-height: 12px; }
+    .clock { font-family: 'Courier New', monospace; font-size: 0.92rem; font-weight: 900; padding: 4px 8px; border-radius: 8px; background: var(--panel-2); color: var(--muted); min-width: 60px; text-align: center; }
     .clock.active { background: var(--text); color: var(--bg); }
 
-    .eval-wrap { width: 100%; height: 6px; background: #262522; display: flex; overflow: hidden; flex-shrink: 0; }
+    .eval-wrap { width: 100%; height: 5px; background: #262522; display: flex; overflow: hidden; flex-shrink: 0; }
     .eval-fill { height: 100%; width: 50%; background: #f3f3f3; transition: width 0.35s ease; }
 
-    /* 512x512 Perfect Square Ratio Board */
+    /* Chess.com Style Large 1:1 Edge-to-Edge Board */
     .board-wrap {
-      width: min(100vw, 512px, 52dvh);
+      width: min(100vw, 512px, 59dvh);
       aspect-ratio: 1 / 1;
       height: auto;
       margin: 0 auto;
@@ -202,8 +205,8 @@
     .sq.dark .coord-file, .sq.dark .coord-rank { color: var(--sq-light); }
     .hide-coords .coord-file, .hide-coords .coord-rank { display: none; }
 
-    /* CHESS PIECES + CUSTOM MARBLE PAWN IMAGES + SHOP SKINS */
-    .piece { font-size: clamp(1.85rem, 8.5vw, 2.9rem); line-height: 1; z-index: 5; pointer-events: none; will-change: transform; }
+    /* CHESS PIECES + SKINS */
+    .piece { font-size: clamp(2rem, 9.2vw, 3.1rem); line-height: 1; z-index: 5; pointer-events: none; will-change: transform; }
     .piece-img { width: 82%; height: 82%; object-fit: contain; z-index: 5; pointer-events: none; filter: drop-shadow(0 4px 5px rgba(0,0,0,0.55)); }
     .piece.w { color: #ffffff; text-shadow: 0 2px 3px rgba(0,0,0,0.8), 0 0 2px #000; }
     .piece.b { color: #161616; text-shadow: 0 1px 1px rgba(255,255,255,0.45), 0 2px 3px rgba(0,0,0,0.45); }
@@ -213,6 +216,10 @@
     .skin-emerald .piece.b { color: #059669; text-shadow: 0 2px 4px #000; }
     .skin-ruby .piece.w { color: #fecdd3; text-shadow: 0 2px 4px #881337, 0 0 3px #000; }
     .skin-ruby .piece.b { color: #e11d48; text-shadow: 0 2px 4px #000; }
+    .skin-diamond .piece.w { color: #e0f2fe; text-shadow: 0 2px 5px #0284c7, 0 0 3px #000; }
+    .skin-diamond .piece.b { color: #38bdf8; text-shadow: 0 2px 4px #000; }
+    .skin-cyber .piece.w { color: #f0abfc; text-shadow: 0 2px 5px #a21caf, 0 0 3px #000; }
+    .skin-cyber .piece.b { color: #c026d3; text-shadow: 0 2px 4px #000; }
     .pieces-3d .piece { transform: translateY(-2px) scale(1.06); filter: drop-shadow(0 5px 4px rgba(0,0,0,0.45)); }
     .drag-ghost { position: fixed; pointer-events: none; z-index: 999; font-size: 3.3rem; line-height: 1; transform: translate(-50%, -65%) scale(1.15); filter: drop-shadow(0 12px 14px rgba(0,0,0,0.5)); }
     .drag-ghost.w { color: #fff; text-shadow: 0 2px 4px #000; }
@@ -317,9 +324,10 @@
     .promo-btn { font-size: 2.3rem; padding: 8px 14px; }
   </style>
 </head>
-<body data-mode="light" data-theme="realwood">
+<body data-mode="light" data-theme="tournament">
 
 <canvas id="confettiCanvas"></canvas>
+<audio id="remoteAudio" autoplay></audio>
 
 <!-- WELCOME / LOGIN / GUEST SCREEN -->
 <div class="auth-overlay" id="authOverlay">
@@ -373,7 +381,7 @@
       <div class="chess-hero">
         <div class="chess-hero-top">
           <div>
-            <span class="flagship-badge">★ Main Game • 10 Min Default + Real Wood</span>
+            <span class="flagship-badge">★ Main Game • Live Voice Call + 10 Min</span>
             <h1>Chess Arena</h1>
             <p>Stockfish God Level, World Champs & Live Rooms</p>
           </div>
@@ -426,7 +434,10 @@
     <header class="game-topbar">
       <button class="icon-btn" onclick="goHome()">←</button>
       <div class="status-pill" id="statusText" onclick="reopenGameOverIfEnded()">White to move</div>
-      <button class="icon-btn" onclick="openSheet('settingsSheet')">⚙️</button>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="voiceCallBtn" onclick="toggleVoiceCall()" title="Voice Call">📞</button>
+        <button class="icon-btn" onclick="openSheet('settingsSheet')">⚙️</button>
+      </div>
     </header>
     <div class="coach-bar" id="coachBar"><div class="coach-av">🎓</div><div class="coach-bubble" id="coachText"><strong>Coach Arjun:</strong> Control the center with e4 or d4!</div></div>
     <div class="review-bar" id="reviewBar">
@@ -763,12 +774,16 @@
     <div class="sheet-head"><h2>⚙️ Pro Settings</h2><button class="icon-btn" onclick="closeSheet('settingsSheet')">✕</button></div>
     <div class="setting-row"><div><div class="setting-title">Chess Board Theme</div></div>
       <select id="settingsThemeSelect" style="width:165px; padding:7px;">
-        <option value="realwood" selected>Real Wood + Marble</option>
-        <option value="tournament">Tournament Green</option>
+        <option value="tournament" selected>Tournament Green</option>
         <option value="wood">Classic Wood</option>
-        <option value="neon">Midnight Neon</option>
-        <option value="marble">Royal Marble</option>
+        <option value="walnut">Walnut Pro</option>
+        <option value="purple">Purple Royale</option>
+        <option value="slate">Cyber Slate</option>
+        <option value="coral">Coral Rose</option>
         <option value="ocean">Oceanic Blue</option>
+        <option value="marble">Royal Marble</option>
+        <option value="neon">Midnight Neon</option>
+        <option value="realwood">Real Wood + Marble</option>
       </select>
     </div>
     <div class="setting-row"><div><div class="setting-title">Dark Mode</div></div><label class="switch"><input type="checkbox" id="darkModeToggle" /><span class="slider"></span></label></div>
@@ -828,8 +843,8 @@ const GUEST_FIRST = ['Aarav','Kabir','Rohan','Vikram','Ananya','Zoya','Ishaan','
 const GUEST_LAST = ['Star','Pro','Ace','Nova','Bolt','Zen','Max','Spark','King','Hero'];
 
 let authMode = 'login';
-let session = JSON.parse(localStorage.getItem('indoor_players_session_v11') || 'null');
-const LOCAL_ACCOUNTS_KEY = 'indoor_players_accounts_v11';
+let session = JSON.parse(localStorage.getItem('indoor_players_session_v12') || 'null');
+const LOCAL_ACCOUNTS_KEY = 'indoor_players_accounts_v12';
 const urlRoomCode = new URLSearchParams(window.location.search).get('room');
 
 function defaultProfile(name, username) {
@@ -863,7 +878,7 @@ async function submitAuth() {
     if (!data.ok) { errEl.textContent = data.msg; return; }
     profile = { ...defaultProfile(username, uname), ...data.profile }; matchHistory = data.history || [];
     session = { isGuest: false, username: uname, password };
-    localStorage.setItem('indoor_players_session_v11', JSON.stringify(session));
+    localStorage.setItem('indoor_players_session_v12', JSON.stringify(session));
     saveLocalAccount(uname, password, profile, matchHistory);
     finishAuth();
   } catch {
@@ -876,22 +891,22 @@ async function submitAuth() {
       profile = { ...defaultProfile(username, uname), ...accs[uname].profile }; matchHistory = accs[uname].history || [];
     }
     session = { isGuest: false, username: uname, password };
-    localStorage.setItem('indoor_players_session_v11', JSON.stringify(session));
+    localStorage.setItem('indoor_players_session_v12', JSON.stringify(session));
     finishAuth();
   }
 }
 
 function continueAsGuest() {
-  let savedGuest = JSON.parse(localStorage.getItem('indoor_players_guest_prof_v11') || 'null');
+  let savedGuest = JSON.parse(localStorage.getItem('indoor_players_guest_prof_v12') || 'null');
   if (!savedGuest) {
     const f = GUEST_FIRST[Math.floor(Math.random() * GUEST_FIRST.length)], l = GUEST_LAST[Math.floor(Math.random() * GUEST_LAST.length)];
     savedGuest = defaultProfile(`${f} ${l}`, `${f.toLowerCase()}_${l.toLowerCase()}`);
-    localStorage.setItem('indoor_players_guest_prof_v11', JSON.stringify(savedGuest));
+    localStorage.setItem('indoor_players_guest_prof_v12', JSON.stringify(savedGuest));
   }
   profile = { ...defaultProfile(savedGuest.name, savedGuest.username), ...savedGuest };
-  matchHistory = JSON.parse(localStorage.getItem('indoor_players_guest_hist_v11') || '[]');
+  matchHistory = JSON.parse(localStorage.getItem('indoor_players_guest_hist_v12') || '[]');
   session = { isGuest: true, username: profile.username };
-  localStorage.setItem('indoor_players_session_v11', JSON.stringify(session));
+  localStorage.setItem('indoor_players_session_v12', JSON.stringify(session));
   finishAuth();
 }
 
@@ -903,12 +918,12 @@ function finishAuth() {
     window.history.replaceState({}, '', window.location.pathname);
   }
 }
-function logoutAccount() { closeSheet('profileSheet'); localStorage.removeItem('indoor_players_session_v11'); session = null; document.getElementById('authUser').value = ''; document.getElementById('authPass').value = ''; document.getElementById('authError').textContent = ''; document.getElementById('authOverlay').classList.add('show'); }
+function logoutAccount() { closeSheet('profileSheet'); localStorage.removeItem('indoor_players_session_v12'); session = null; document.getElementById('authUser').value = ''; document.getElementById('authPass').value = ''; document.getElementById('authError').textContent = ''; document.getElementById('authOverlay').classList.add('show'); }
 function saveLocalAccount(u, p, prof, hist) { const a = JSON.parse(localStorage.getItem(LOCAL_ACCOUNTS_KEY) || '{}'); a[u] = { password: p, profile: prof, history: hist }; localStorage.setItem(LOCAL_ACCOUNTS_KEY, JSON.stringify(a)); }
 function saveProfile() {
   if (!session || session.isGuest) {
-    localStorage.setItem('indoor_players_guest_prof_v11', JSON.stringify(profile));
-    localStorage.setItem('indoor_players_guest_hist_v11', JSON.stringify(matchHistory));
+    localStorage.setItem('indoor_players_guest_prof_v12', JSON.stringify(profile));
+    localStorage.setItem('indoor_players_guest_hist_v12', JSON.stringify(matchHistory));
   } else {
     saveLocalAccount(session.username, session.password, profile, matchHistory);
     fetch('/api/sync', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ username: session.username, password: session.password, profile, history: matchHistory }) }).catch(() => {});
@@ -992,10 +1007,38 @@ async function openLeaderboard() {
 }
 
 const SHOP_DATA = {
-  pieces: [{ id:'classic_p', name:'Classic', icon:'♔', cls:'', price:0 }, { id:'gold_p', name:'Royal Gold', icon:'👑', cls:'skin-gold', price:300 }, { id:'emerald_p', name:'Emerald', icon:'💚', cls:'skin-emerald', price:400 }, { id:'ruby_p', name:'Ruby Red', icon:'♦️', cls:'skin-ruby', price:500 }],
-  strikers: [{ id:'gold', name:'Classic', icon:'🟡', color:'#facc15', price:0 }, { id:'neon', name:'Neon Cyan', icon:'🔵', color:'#00f0ff', price:200 }, { id:'fire', name:'Fire Red', icon:'🔴', color:'#f97316', price:350 }, { id:'galaxy', name:'Galaxy', icon:'🟣', color:'#a855f7', price:450 }],
-  dice: [{ id:'classic', name:'Classic', icon:'🎲', cls:'', price:0 }, { id:'gold', name:'Royal Gold', icon:'🟨', cls:'gold-dice', price:250 }, { id:'neon', name:'Cyber Neon', icon:'💠', cls:'neon-dice', price:400 }, { id:'fire_d', name:'Fire Dice', icon:'🔥', cls:'fire-dice', price:350 }],
-  avatars: [{ id:'🧑', name:'Player', icon:'🧑', price:0 }, { id:'👑', name:'King', icon:'👑', price:150 }, { id:'🦁', name:'Lion', icon:'🦁', price:250 }, { id:'🥷', name:'Ninja', icon:'🥷', price:300 }, { id:'🤖', name:'Cyborg', icon:'🤖', price:350 }, { id:'🧙‍♂️', name:'Wizard', icon:'🧙‍♂️', price:500 }]
+  pieces: [
+    { id:'classic_p', name:'Classic', icon:'♔', cls:'', price:0 },
+    { id:'gold_p', name:'Royal Gold', icon:'👑', cls:'skin-gold', price:300 },
+    { id:'emerald_p', name:'Emerald', icon:'💚', cls:'skin-emerald', price:400 },
+    { id:'ruby_p', name:'Ruby Red', icon:'♦️', cls:'skin-ruby', price:500 },
+    { id:'diamond_p', name:'Diamond', icon:'💎', cls:'skin-diamond', price:650 },
+    { id:'cyber_p', name:'Cyber Pink', icon:'🔮', cls:'skin-cyber', price:750 }
+  ],
+  strikers: [
+    { id:'gold', name:'Classic', icon:'🟡', color:'#facc15', price:0 },
+    { id:'neon', name:'Neon Cyan', icon:'🔵', color:'#00f0ff', price:200 },
+    { id:'fire', name:'Fire Red', icon:'🔴', color:'#f97316', price:350 },
+    { id:'galaxy', name:'Galaxy', icon:'🟣', color:'#a855f7', price:450 },
+    { id:'dragon', name:'Dragon Gold', icon:'🐉', color:'#eab308', price:600 }
+  ],
+  dice: [
+    { id:'classic', name:'Classic', icon:'🎲', cls:'', price:0 },
+    { id:'gold', name:'Royal Gold', icon:'🟨', cls:'gold-dice', price:250 },
+    { id:'neon', name:'Cyber Neon', icon:'💠', cls:'neon-dice', price:400 },
+    { id:'fire_d', name:'Fire Dice', icon:'🔥', cls:'fire-dice', price:350 }
+  ],
+  avatars: [
+    { id:'🧑', name:'Player', icon:'🧑', price:0 },
+    { id:'👑', name:'King', icon:'👑', price:150 },
+    { id:'🦁', name:'Lion', icon:'🦁', price:250 },
+    { id:'🥷', name:'Ninja', icon:'🥷', price:300 },
+    { id:'🤖', name:'Cyborg', icon:'🤖', price:350 },
+    { id:'🧙‍♂️', name:'Wizard', icon:'🧙‍♂️', price:500 },
+    { id:'👨‍🚀', name:'Astronaut', icon:'👨‍🚀', price:600 },
+    { id:'🐉', name:'Dragon', icon:'🐉', price:750 },
+    { id:'🕵️', name:'Detective', icon:'🕵️', price:450 }
+  ]
 };
 
 function renderQuests() {
@@ -1036,7 +1079,8 @@ function updateProfileUI() {
   document.getElementById('xpLabel').textContent = `${rem} / 100 XP`; document.getElementById('xpFill').style.width = `${rem}%`;
   const dObj = SHOP_DATA.dice.find(d => d.id === profile.eqDice) || SHOP_DATA.dice[0];
   ['ludoDiceBtn', 'snlDiceBtn'].forEach(id => document.getElementById(id).className = `dice-btn ${dObj.cls}`);
-  const bw = document.getElementById('boardWrap'); bw.classList.remove('skin-gold', 'skin-emerald', 'skin-ruby');
+  const bw = document.getElementById('boardWrap');
+  bw.classList.remove('skin-gold', 'skin-emerald', 'skin-ruby', 'skin-diamond', 'skin-cyber');
   const pObj = SHOP_DATA.pieces.find(p => p.id === profile.eqPiece); if (pObj && pObj.cls) bw.classList.add(pObj.cls);
   renderShop(); renderBadges(); renderQuests();
 }
@@ -1067,7 +1111,7 @@ function openSheet(id) { document.getElementById(id).classList.add('show'); }
 function closeSheet(id) { document.getElementById(id).classList.remove('show'); }
 function backdropClose(e, id) { if (e.target.id === id) closeSheet(id); }
 function showView(viewId) { stopCarromLoop(); clearInterval(clockInterval); document.querySelectorAll('.view').forEach(v => v.classList.remove('active')); document.getElementById(viewId).classList.add('active'); }
-function goHome() { if (socket) { socket.emit('cancelQuickMatch'); if (onlineRoomCode) { socket.emit('leaveRoom'); onlineRoomCode = null; } } showView('homeView'); renderHistory(); }
+function goHome() { endVoiceCall(true); if (socket) { socket.emit('cancelQuickMatch'); if (onlineRoomCode) { socket.emit('leaveRoom'); onlineRoomCode = null; } } showView('homeView'); renderHistory(); }
 
 function showGameOver(title, sub, icon, isWin, gameName, oppName, resType, replayFn, isChess = false) {
   profile.matches++;
@@ -1096,9 +1140,39 @@ document.getElementById('evalBarToggle').onchange = e => document.getElementById
 document.getElementById('hapticToggle').onchange = e => hapticOn = e.target.checked;
 document.getElementById('soundSettingToggle').onchange = e => SoundFX.setEnabled(e.target.checked);
 
-/* ONLINE HUB + GLOBAL CHAT */
+/* ONLINE HUB + GLOBAL CHAT + VOICE CALL (WebRTC) */
 let socket = null, onlineRoomCode = null, onlineReady = false, oppOnlineName = 'Friend', onlineLobby = [], myOnlineRole = 'w';
+let rtcPC = null, localStream = null, inCall = false;
+const RTC_CFG = { iceServers: [{ urls: 'stun:stun.l.google.com:19302' }] };
 const GAME_NAMES = { chess: '♛ Chess', ttt: '❌ Tic-Tac-Toe', snl: '🐍 Snake & Ladder', ludo: '🎲 Ludo' };
+
+async function toggleVoiceCall() {
+  if (chessMode !== 'online' || !onlineRoomCode) { alert('Voice Call sirf Online Match me chalta hai!'); return; }
+  if (inCall) { endVoiceCall(true); return; }
+  try {
+    localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+    setupRTC();
+    const offer = await rtcPC.createOffer();
+    await rtcPC.setLocalDescription(offer);
+    socket.emit('rtcOffer', { code: onlineRoomCode, offer, fromName: profile.name });
+    inCall = true;
+    document.getElementById('voiceCallBtn').textContent = '🔴';
+    addChat('System', '📞 Calling opponent...');
+  } catch { alert('Mic permission allow karo Voice Call ke liye!'); }
+}
+function setupRTC() {
+  rtcPC = new RTCPeerConnection(RTC_CFG);
+  localStream.getTracks().forEach(t => rtcPC.addTrack(t, localStream));
+  rtcPC.onicecandidate = e => { if (e.candidate) socket.emit('rtcIce', { code: onlineRoomCode, candidate: e.candidate }); };
+  rtcPC.ontrack = e => { document.getElementById('remoteAudio').srcObject = e.streams[0]; };
+}
+function endVoiceCall(notify = false) {
+  if (notify && socket && onlineRoomCode) socket.emit('callEnd', { code: onlineRoomCode });
+  if (rtcPC) { rtcPC.close(); rtcPC = null; }
+  if (localStream) { localStream.getTracks().forEach(t => t.stop()); localStream = null; }
+  inCall = false;
+  const btn = document.getElementById('voiceCallBtn'); if (btn) btn.textContent = '📞';
+}
 
 function toggleOnlineChessOpts() { document.getElementById('onlineChessOpts').style.display = document.getElementById('onlineGameSelect').value === 'chess' ? 'grid' : 'none'; }
 function getOnlineOpts() { const tc = parseInt(document.getElementById('onlineTimeSelect').value, 10), sc = document.getElementById('onlineSideSelect').value; return { gameType: document.getElementById('onlineGameSelect').value, timeControl: tc, preferredColor: sc === 'random' ? (Math.random() < 0.5 ? 'w' : 'b') : sc }; }
@@ -1175,6 +1249,22 @@ if (typeof io !== 'undefined') {
   socket.on('drawResult', ({ accept }) => { if (accept) { chessEnded = true; clearInterval(clockInterval); showGameOver('Draw!', 'Agreed Draw.', '🤝', false, '♛ Chess', oppOnlineName, 'draw', goHome, true); } });
   socket.on('rematchRequested', () => { SoundFX.alert(); document.getElementById('coTitle').textContent = 'Rematch Request!'; document.getElementById('coSub').textContent = `${oppOnlineName} dobara khelna chahta hai!`; document.getElementById('coAcceptBtn').onclick = () => { closeSheet('confirmOnlineModal'); socket.emit('respondRematch', { code: onlineRoomCode, accept: true }); }; document.getElementById('coDeclineBtn').onclick = () => { closeSheet('confirmOnlineModal'); socket.emit('respondRematch', { code: onlineRoomCode, accept: false }); }; openSheet('confirmOnlineModal'); });
   socket.on('rematchStart', () => { closeSheet('gameOverModal'); closeSheet('confirmOnlineModal'); humanColor = humanColor === 'w' ? 'b' : 'w'; flipped = humanColor === 'b'; launchChess('online', true); startClock(); });
+
+  socket.on('rtcOffer', async ({ offer, fromName }) => {
+    if (!confirm(`📞 ${fromName} aapko Voice Call kar raha hai. Receive karoge?`)) return socket.emit('callEnd', { code: onlineRoomCode });
+    try {
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      setupRTC();
+      await rtcPC.setRemoteDescription(new RTCSessionDescription(offer));
+      const answer = await rtcPC.createAnswer();
+      await rtcPC.setLocalDescription(answer);
+      socket.emit('rtcAnswer', { code: onlineRoomCode, answer });
+      inCall = true; document.getElementById('voiceCallBtn').textContent = '🔴';
+    } catch { alert('Mic permission required!'); }
+  });
+  socket.on('rtcAnswer', async ({ answer }) => { if (rtcPC) await rtcPC.setRemoteDescription(new RTCSessionDescription(answer)); });
+  socket.on('rtcIce', async ({ candidate }) => { if (rtcPC && candidate) await rtcPC.addIceCandidate(new RTCIceCandidate(candidate)); });
+  socket.on('callEnd', () => endVoiceCall(false));
 }
 
 document.getElementById('offerDrawBtn').onclick = () => { if (chessMode === 'online' && socket && onlineRoomCode && !chessEnded) { socket.emit('offerDraw', { code: onlineRoomCode }); closeSheet('chatSheet'); } };
@@ -1186,7 +1276,7 @@ function sendEmoji(emoji) { showFloatingEmoji(emoji); if (socket && onlineRoomCo
 function sendQuickChat(text) { if (socket && onlineRoomCode) socket.emit('chatMessage', { code: onlineRoomCode, sender: profile.name, text }); else addChat(profile.name, text); }
 function addChat(s, t) { const d = document.createElement('div'); d.className = 'chat-msg'; d.innerHTML = `<strong>${s}:</strong> ${t}`; const b = document.getElementById('chatBox'); b.appendChild(d); b.scrollTop = b.scrollHeight; }
 
-/* CHESS MODULE */
+/* CHESS MODULE (12 LEVELED PUZZLES + STOCKFISH + COACH) */
 let prevEval = 0, fogOfWar = false, reviewMoves = [], reviewIdx = 0;
 const reviewGame = new Chess();
 
@@ -1209,14 +1299,18 @@ function setupReviewMode() { reviewMoves = game.history({ verbose: true }); revi
 function stepReview(delta) { if (!chessEnded) return; reviewIdx = Math.max(0, Math.min(reviewMoves.length, reviewIdx + delta)); reviewGame.reset(); for (let i = 0; i < reviewIdx; i++) reviewGame.move(reviewMoves[i]); document.getElementById('reviewCounter').textContent = `Move ${reviewIdx}/${reviewMoves.length}`; renderChessBoard(null, reviewGame); }
 
 const PUZZLES = [
-  { fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', sol:'d1d8', hint:'Puzzle #1: Back-Rank Checkmate in 1!' },
-  { fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', sol:'h5f7', hint:"Puzzle #2: Scholar's Mate in 1!" },
-  { fen:'7k/5Q2/6K1/8/8/8/8/8 w - - 0 1', sol:'f7g7', hint:'Puzzle #3: Queen + King Checkmate in 1!' },
-  { fen:'7k/7p/5N2/8/8/8/8/6RK w - - 0 1', sol:'g1g8', hint:'Puzzle #4: Arabian Mate (Rook + Knight)!' },
-  { fen:'6rk/6pp/7N/8/8/8/8/7K w - - 0 1', sol:'h6f7', hint:'Puzzle #5: Classic Smothered Mate in 1!' },
-  { fen:'3k4/R7/8/8/8/8/1R6/7K w - - 0 1', sol:'b2b8', hint:'Puzzle #6: Two-Rook Ladder Mate!' },
-  { fen:'5k2/4Q3/5K2/8/8/8/8/8 w - - 0 1', sol:'e7f7', hint:'Puzzle #7: Queen Kiss of Death Mate!' },
-  { fen:'6k1/5ppp/8/8/8/2B5/5PPP/4Q1K1 w - - 0 1', sol:'e1e8', hint:'Puzzle #8: Queen Back-Rank Strike!' }
+  { level:'Easy 🟢', fen:'6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1', sol:'d1d8', hint:'[Easy] Back-Rank Checkmate in 1!' },
+  { level:'Easy 🟢', fen:'r1bqkb1r/pppp1ppp/2n2n2/4p2Q/2B1P3/8/PPPP1PPP/RNB1K1NR w KQkq - 4 4', sol:'h5f7', hint:"[Easy] Scholar's Mate in 1!" },
+  { level:'Easy 🟢', fen:'7k/5Q2/6K1/8/8/8/8/8 w - - 0 1', sol:'f7g7', hint:'[Easy] Queen + King Mate in 1!' },
+  { level:'Easy 🟢', fen:'3k4/R7/8/8/8/8/1R6/7K w - - 0 1', sol:'b2b8', hint:'[Easy] Two-Rook Ladder Mate!' },
+  { level:'Medium 🟡', fen:'7k/7p/5N2/8/8/8/8/6RK w - - 0 1', sol:'g1g8', hint:'[Medium] Arabian Mate (Rook + Knight)!' },
+  { level:'Medium 🟡', fen:'6rk/6pp/7N/8/8/8/8/7K w - - 0 1', sol:'h6f7', hint:'[Medium] Classic Smothered Mate!' },
+  { level:'Medium 🟡', fen:'5k2/4Q3/5K2/8/8/8/8/8 w - - 0 1', sol:'e7f7', hint:'[Medium] Queen Kiss of Death!' },
+  { level:'Medium 🟡', fen:'6k1/5ppp/8/8/8/2B5/5PPP/4Q1K1 w - - 0 1', sol:'e1e8', hint:'[Medium] Queen Back-Rank Strike!' },
+  { level:'Hard 🔴', fen:'r4rk1/ppp2ppp/8/8/8/1B6/PPP2PPP/4R1K1 w - - 0 1', sol:'e1e8', hint:'[Hard] Pin & Back-Rank Sacrifice!' },
+  { level:'Hard 🔴', fen:'5rk1/5p1p/5BpQ/8/8/8/6PP/6K1 w - - 0 1', sol:'h6g7', hint:'[Hard] Bishop + Queen Battery Mate!' },
+  { level:'Hard 🔴', fen:'2kr3r/ppp2ppp/8/8/8/2Q5/PPP2PPP/2KR4 w - - 0 1', sol:'c3c7', hint:'[Hard] Queen Raid on c7!' },
+  { level:'Hard 🔴', fen:'r1b2rk1/pppp1ppp/8/4N3/2B5/8/PPPP1PPP/R1B1K2R w KQ - 0 1', sol:'c4f7', hint:'[Hard] Tactical Bishop Strike on f7!' }
 ];
 let activePuzzle = null, puzzleIdx = 0;
 function startDailyPuzzle() {
@@ -1224,7 +1318,7 @@ function startDailyPuzzle() {
   chessMode = 'puzzle'; fogOfWar = false; showView('chessView'); document.getElementById('reviewBar').style.display = 'none';
   game.load(activePuzzle.fen); chessEnded = false; selectedSq = null; lastMove = null; hintSquares = []; humanColor = 'w'; flipped = false;
   clearInterval(clockInterval); renderChessBoard();
-  document.getElementById('statusText').textContent = `🧩 Puzzle ${((puzzleIdx - 1) % PUZZLES.length) + 1}/${PUZZLES.length}`;
+  document.getElementById('statusText').textContent = `🧩 ${activePuzzle.level} (${((puzzleIdx - 1) % PUZZLES.length) + 1}/${PUZZLES.length})`;
   setCoachMsg(activePuzzle.hint);
 }
 
@@ -1332,7 +1426,7 @@ function executeChessMove(cfg, fromRemote = false, skipAnim = false) {
   if (chessMode === 'online' && !fromRemote && socket && onlineRoomCode) socket.emit('makeMove', { code: onlineRoomCode, move: { from: m.from, to: m.to, promotion: m.promotion } });
   renderChessBoard(skipAnim ? null : m);
   if (chessMode === 'puzzle') {
-    if (game.in_checkmate() || (m.from + m.to) === activePuzzle.sol) { profile.puzzles++; profile.coins += 50; showGameOver('Puzzle Solved!', 'Checkmate! (+100 🪙)', '🧩', true, '🧩 Puzzle', 'Daily', 'win', startDailyPuzzle, true); }
+    if (game.in_checkmate() || (m.from + m.to) === activePuzzle.sol) { profile.puzzles++; profile.coins += 50; showGameOver('Puzzle Solved!', 'Checkmate! (+100 🪙)', '🧩', true, '🧩 Puzzle', activePuzzle.level, 'win', startDailyPuzzle, true); }
     else { SoundFX.lose(); setCoachMsg('Galat move! Dobara try karo.'); setTimeout(() => { game.undo(); renderChessBoard(); }, 600); }
     return;
   }
