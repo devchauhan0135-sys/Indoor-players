@@ -1345,6 +1345,23 @@ if (typeof io !== 'undefined') {
     document.getElementById('declineChallengeBtn').onclick = () => { closeSheet('challengeModal'); socket.emit('respondChallenge', { fromId, accept: false }); };
     openSheet('challengeModal');
   });
+    socket.on('incomingChallenge', ({ fromId, fromName, fromUsername, fromFlag, fromAvatar, gameType, timeControl }) => {
+    try { SoundFX.alert(); } catch {}
+    try {
+      if ('Notification' in window && Notification.permission === 'granted') {
+        new Notification(`${GAME_NAMES[gameType] || 'Game'} Challenge!`, { body: `${fromName} ne aapko challenge kiya hai!` });
+      }
+    } catch {}
+    document.getElementById('chAvatar').textContent = fromAvatar || '⚔️';
+    document.getElementById('chTitle').textContent = `${GAME_NAMES[gameType] || 'Game'} Challenge!`;
+    document.getElementById('chText').textContent = `${fromFlag || ''} ${fromName} (@${fromUsername}) ne aapko challenge kiya hai!`;
+    document.getElementById('acceptChallengeBtn').onclick = () => { closeSheet('challengeModal'); socket.emit('respondChallenge', { fromId, accept: true, gameType, timeControl }); };
+    document.getElementById('declineChallengeBtn').onclick = () => { closeSheet('challengeModal'); socket.emit('respondChallenge', { fromId, accept: false }); };
+    const modal = document.getElementById('challengeModal');
+    modal.style.zIndex = '350';
+    openSheet('challengeModal');
+  });
+
   socket.on('challengeDeclined', ({ byName }) => { document.getElementById('onlineErrorMsg').style.color = '#dc2626'; document.getElementById('onlineErrorMsg').textContent = `${byName} ne decline kar diya.`; });
   socket.on('directMatchStart', ({ code, gameType, color, timeControl, opponentName }) => { SoundFX.alert(); startOnlineGameByType(gameType, code, color, timeControl, opponentName, true); });
   socket.on('roomCreated', ({ code, gameType, color, timeControl }) => { startOnlineGameByType(gameType, code, color, timeControl, 'Waiting...', false); if (gameType !== 'chess') alert(`Room Code: ${code}`); });
