@@ -84,7 +84,10 @@ app.get('/', (req, res) => {
 
 const rooms = new Map();
 const onlinePlayers = new Map();
+const disconnectTimers = new Map();
 let quickQueue = [];
+let tourneyQueue = [];
+let tourneyFinalists = [];
 
 function generateCode() {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -98,35 +101,48 @@ function broadcastOnline() {
   io.emit('onlineList', Array.from(onlinePlayers.values()));
 }
 
-function pairPlayers(p1Sock, p2Sock, gameType, timeControl) {
+function broadcastTourney() {
+  const list = tourneyQueue
+    .filter(id => io.sockets.sockets.has(id))
+    .map(id => onlinePlayers.get(id)?.name || 'Player');
+  io.emit('tourneyUpdate', { count: list.length, players: list });
+}
+
+function pairPlayers(p1Sock, p2Sock, gameType, timeControl, isTourney = false, tourneyRound = null) {
   const code = generateCode();
-  const p1 = onlinePlayers.get(p1Sock.id) || { name: 'Player 1' };
-  const p2 = onlinePlayers.get(p2Sock.id) || { name: 'Player 2' };
+  const p1 = onlinePlayers.get(p1Sock.id) || { name: 'Player 1', username: 'p1' };
+  const p2 = onlinePlayers.get(p2Sock.id) || { name: 'Player 2', username: 'p2' };
 
   rooms.set(code, {
     code,
     gameType: gameType || 'chess',
     timeControl: timeControl ?? 600,
-    players: { w: { id: p1Sock.id, name: p1.name }, b: { id: p2Sock.id, name: p2.name } }
+    fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
+    isTourney,
+    tourneyRound,
+    players: {
+      w: { id: p1Sock.id, name: p1.name, username: p1.username },
+      b: { id: p2Sock.id, name: p2.name, username: p2.username }
+    }
   });
 
   p1Sock.join(code); p2Sock.join(code);
   p1Sock.data.roomCode = code; p1Sock.data.color = 'w';
   p2Sock.data.roomCode = code; p2Sock.data.color = 'b';
 
-  if (onlinePlayers.has(p1Sock.id)) onlinePlayers.get(p1Sock.id).inGame = true;
-  if (onlinePlayers.has(p2Sock.id)) onlinePlayers.get(p2Sock.id).inGame = true;
+  if (onlinePlayers.has(p1Sock.id)) { onlinePlayers.get(p1Sock.id).inGame = true; onlinePlayers.get(p1Sock.id).roomCode = code; onlinePlayers.get(p1Sock.id).gameType = gameType || 'chess'; }
+  if (onlinePlayers.has(p2Sock.id)) { onlinePlayers.get(p2Sock.id).inGame = true; onlinePlayers.get(p2Sock.id).roomCode = code; onlinePlayers.get(p2Sock.id).gameType = gameType || 'chess'; }
   broadcastOnline();
 
-  p1Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'w', timeControl: timeControl ?? 600, opponentName: p2.name });
-  p2Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'b', timeControl: timeControl ?? 600, opponentName: p1.name });
+  p1Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'w', timeControl: timeControl ?? 600, opponentName: p2.name, isTourney, tourneyRound });
+  p2Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'b', timeControl: timeControl ?? 600, opponentName: p1.name, isTourney, tourneyRound });
 }
 
 io.on('connection', (socket) => {
-  onlinePlayers.set(socket.id, { id: socket.id, username: 'guest', name: 'Guest', flag: '🇮🇳', avatar: '🧑', elo: 800, inGame: false });
+  onlinePlayers.set(socket.id, { id: socket.id, username: 'guest', name: 'Guest', flag: '🇮🇳', avatar: '🧑', elo: 800, inGame: false, roomCode: null, gameType: null });
   broadcastOnline();
+  broadcastTourney();
 
-  // Ping & Network Status Relay
   socket.on('pingCheck', (cb) => { if (typeof cb === 'function') cb(); });
   socket.on('netStatus', ({ code, status, ping }) => {
     if (code) socket.to(code).emit('oppNetStatus', { status, ping });
@@ -134,16 +150,12 @@ io.on('connection', (socket) => {
 
   socket.on('globalChat', ({ sender, flag, avatar, text }) => {
     if (!text || !text.trim()) return;
-    io.emit('globalChat', {
-      sender: sender || 'Player',
-      flag: flag || '🇮🇳',
-      avatar: avatar || '🧑',
-      text: text.trim().slice(0, 200)
-    });
+    io.emit('globalChat', { sender: sender || 'Player', flag: flag || '🇮🇳', avatar: avatar || '🧑', text: text.trim().slice(0, 200) });
   });
 
   socket.on('registerPresence', (p) => {
     if (!p) return;
+    const prev = onlinePlayers.get(socket.id) || {};
     onlinePlayers.set(socket.id, {
       id: socket.id,
       username: (p.username || 'guest').toLowerCase(),
@@ -151,9 +163,89 @@ io.on('connection', (socket) => {
       flag: p.flag || '🇮🇳',
       avatar: p.avatar || '🧑',
       elo: p.elo || 800,
-      inGame: Boolean(socket.data.roomCode)
+      inGame: Boolean(socket.data.roomCode),
+      roomCode: socket.data.roomCode || prev.roomCode || null,
+      gameType: prev.gameType || null
     });
     broadcastOnline();
+  });
+
+  // 4-Player Knockout Tournament
+  socket.on('joinTournament', () => {
+    tourneyQueue = tourneyQueue.filter(id => io.sockets.sockets.has(id));
+    if (!tourneyQueue.includes(socket.id)) tourneyQueue.push(socket.id);
+    broadcastTourney();
+    if (tourneyQueue.length >= 4) {
+      const [id1, id2, id3, id4] = tourneyQueue.splice(0, 4);
+      tourneyFinalists = [];
+      broadcastTourney();
+      const s1 = io.sockets.sockets.get(id1), s2 = io.sockets.sockets.get(id2);
+      const s3 = io.sockets.sockets.get(id3), s4 = io.sockets.sockets.get(id4);
+      if (s1 && s2) pairPlayers(s1, s2, 'chess', 300, true, 'Semi-Final 1');
+      if (s3 && s4) pairPlayers(s3, s4, 'chess', 300, true, 'Semi-Final 2');
+    }
+  });
+
+  socket.on('leaveTournament', () => {
+    tourneyQueue = tourneyQueue.filter(id => id !== socket.id);
+    broadcastTourney();
+  });
+
+  socket.on('tourneyMatchWon', ({ code }) => {
+    const room = rooms.get(code);
+    if (!room || !room.isTourney) return;
+    if (room.tourneyRound === 'Final') {
+      socket.emit('tourneyChampion', { prize: 500 });
+      return;
+    }
+    if (!tourneyFinalists.includes(socket.id)) tourneyFinalists.push(socket.id);
+    socket.emit('tourneyWaitingFinal');
+    if (tourneyFinalists.length >= 2) {
+      const [f1, f2] = tourneyFinalists.splice(0, 2);
+      const s1 = io.sockets.sockets.get(f1), s2 = io.sockets.sockets.get(f2);
+      if (s1 && s2) setTimeout(() => pairPlayers(s1, s2, 'chess', 300, true, 'Final'), 1500);
+    }
+  });
+
+  // Live Spectator Mode
+  socket.on('spectateRoom', ({ code }) => {
+    const room = rooms.get(code);
+    if (!room || room.gameType !== 'chess') return socket.emit('roomError', 'Live match available nahi hai.');
+    socket.join(code);
+    socket.data.spectatingCode = code;
+    socket.emit('spectateStart', {
+      code,
+      fen: room.fen,
+      whiteName: room.players.w?.name || 'White',
+      blackName: room.players.b?.name || 'Black'
+    });
+  });
+
+  // 30-Second Auto-Reconnect
+  socket.on('rejoinRoom', ({ code, color }) => {
+    const room = rooms.get(code);
+    if (!room || !room.players[color]) return socket.emit('rejoinFailed');
+    const timerKey = `${code}_${color}`;
+    if (disconnectTimers.has(timerKey)) {
+      clearTimeout(disconnectTimers.get(timerKey));
+      disconnectTimers.delete(timerKey);
+    }
+    room.players[color].id = socket.id;
+    socket.join(code);
+    socket.data.roomCode = code;
+    socket.data.color = color;
+    if (onlinePlayers.has(socket.id)) {
+      onlinePlayers.get(socket.id).inGame = true;
+      onlinePlayers.get(socket.id).roomCode = code;
+      onlinePlayers.get(socket.id).gameType = room.gameType;
+    }
+    broadcastOnline();
+    const oppColor = color === 'w' ? 'b' : 'w';
+    socket.emit('rejoinSuccess', {
+      code, gameType: room.gameType, color, timeControl: room.timeControl,
+      fen: room.fen, opponentName: room.players[oppColor]?.name || 'Opponent'
+    });
+    socket.to(code).emit('opponentReconnected');
   });
 
   socket.on('quickMatch', ({ gameType, timeControl }) => {
@@ -163,32 +255,22 @@ io.on('connection', (socket) => {
     if (idx !== -1) {
       const opp = quickQueue.splice(idx, 1)[0];
       const oppSock = io.sockets.sockets.get(opp.id);
-      if (oppSock) {
-        pairPlayers(oppSock, socket, gt, opp.timeControl ?? timeControl ?? 600);
-        return;
-      }
+      if (oppSock) { pairPlayers(oppSock, socket, gt, opp.timeControl ?? timeControl ?? 600); return; }
     }
     quickQueue.push({ id: socket.id, gameType: gt, timeControl: timeControl ?? 600 });
     socket.emit('quickMatchWaiting', { gameType: gt });
   });
 
-  socket.on('cancelQuickMatch', () => {
-    quickQueue = quickQueue.filter(q => q.id !== socket.id);
-  });
+  socket.on('cancelQuickMatch', () => { quickQueue = quickQueue.filter(q => q.id !== socket.id); });
 
   socket.on('sendChallenge', ({ toId, gameType, timeControl }) => {
     const target = io.sockets.sockets.get(toId);
     const from = onlinePlayers.get(socket.id);
     if (!target || !from) return socket.emit('roomError', 'Player abhi offline hai.');
     target.emit('incomingChallenge', {
-      fromId: socket.id,
-      fromName: from.name,
-      fromUsername: from.username,
-      fromFlag: from.flag,
-      fromAvatar: from.avatar,
-      fromElo: from.elo,
-      gameType: gameType || 'chess',
-      timeControl: timeControl ?? 600
+      fromId: socket.id, fromName: from.name, fromUsername: from.username,
+      fromFlag: from.flag, fromAvatar: from.avatar, fromElo: from.elo,
+      gameType: gameType || 'chess', timeControl: timeControl ?? 600
     });
   });
 
@@ -206,14 +288,13 @@ io.on('connection', (socket) => {
     const code = generateCode();
     const gt = gameType || 'chess';
     rooms.set(code, {
-      code,
-      gameType: gt,
-      timeControl: timeControl ?? 600,
+      code, gameType: gt, timeControl: timeControl ?? 600,
+      fen: 'rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - 0 1',
       players: { w: { id: socket.id, name: playerName || 'Player 1' }, b: null }
     });
     socket.join(code);
     socket.data.roomCode = code; socket.data.color = 'w';
-    if (onlinePlayers.has(socket.id)) onlinePlayers.get(socket.id).inGame = true;
+    if (onlinePlayers.has(socket.id)) { onlinePlayers.get(socket.id).inGame = true; onlinePlayers.get(socket.id).roomCode = code; onlinePlayers.get(socket.id).gameType = gt; }
     broadcastOnline();
     socket.emit('roomCreated', { code, gameType: gt, color: 'w', timeControl: timeControl ?? 600 });
   });
@@ -227,14 +308,17 @@ io.on('connection', (socket) => {
     room.players.b = { id: socket.id, name: playerName || 'Player 2' };
     socket.join(roomCode);
     socket.data.roomCode = roomCode; socket.data.color = 'b';
-    if (onlinePlayers.has(socket.id)) onlinePlayers.get(socket.id).inGame = true;
+    if (onlinePlayers.has(socket.id)) { onlinePlayers.get(socket.id).inGame = true; onlinePlayers.get(socket.id).roomCode = roomCode; onlinePlayers.get(socket.id).gameType = room.gameType; }
     broadcastOnline();
 
     socket.emit('roomJoined', { code: roomCode, gameType: room.gameType, color: 'b', timeControl: room.timeControl, opponentName: room.players.w.name });
     io.to(room.players.w.id).emit('opponentJoined', { opponentName: room.players.b.name });
   });
 
-  socket.on('makeMove', ({ code, move }) => socket.to(code).emit('opponentMove', move));
+  socket.on('makeMove', ({ code, move, fen }) => {
+    if (rooms.has(code) && fen) rooms.get(code).fen = fen;
+    socket.to(code).emit('opponentMove', move);
+  });
   socket.on('gameAction', ({ code, action }) => socket.to(code).emit('gameAction', action));
   socket.on('emojiReaction', ({ code, emoji }) => socket.to(code).emit('emojiReaction', { emoji }));
   socket.on('chatMessage', ({ code, sender, text }) => {
@@ -256,24 +340,52 @@ io.on('connection', (socket) => {
     else socket.to(code).emit('rematchDeclined');
   });
 
-  socket.on('leaveRoom', () => handleDisconnect(socket, false));
-  socket.on('disconnect', () => handleDisconnect(socket, true));
+  socket.on('leaveRoom', () => handleDisconnect(socket, false, true));
+  socket.on('disconnect', () => handleDisconnect(socket, true, false));
 });
 
-function handleDisconnect(socket, isFullDisconnect) {
+function handleDisconnect(socket, isFullDisconnect, isExplicitLeave) {
   quickQueue = quickQueue.filter(q => q.id !== socket.id);
+  tourneyQueue = tourneyQueue.filter(id => id !== socket.id);
+  broadcastTourney();
+
+  if (socket.data.spectatingCode) {
+    socket.leave(socket.data.spectatingCode);
+    socket.data.spectatingCode = null;
+  }
+
   const code = socket.data.roomCode;
+  const color = socket.data.color;
   if (code && rooms.has(code)) {
-    socket.to(code).emit('opponentDisconnected');
-    socket.to(code).emit('callEnd');
-    socket.leave(code);
-    rooms.delete(code);
+    if (isExplicitLeave) {
+      socket.to(code).emit('opponentDisconnected');
+      socket.to(code).emit('callEnd');
+      socket.leave(code);
+      rooms.delete(code);
+    } else {
+      // 30-second grace period for auto-reconnect
+      socket.to(code).emit('opponentReconnecting');
+      const timerKey = `${code}_${color}`;
+      const t = setTimeout(() => {
+        if (rooms.has(code)) {
+          io.to(code).emit('opponentDisconnected');
+          io.to(code).emit('callEnd');
+          rooms.delete(code);
+        }
+        disconnectTimers.delete(timerKey);
+      }, 30000);
+      disconnectTimers.set(timerKey, t);
+    }
     socket.data.roomCode = null;
   }
+
   if (isFullDisconnect) onlinePlayers.delete(socket.id);
-  else if (onlinePlayers.has(socket.id)) onlinePlayers.get(socket.id).inGame = false;
+  else if (onlinePlayers.has(socket.id)) {
+    onlinePlayers.get(socket.id).inGame = false;
+    onlinePlayers.get(socket.id).roomCode = null;
+  }
   broadcastOnline();
 }
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`♛ Indoor Players v13 running on port ${PORT}`));
+server.listen(PORT, () => console.log(`♛ Indoor Players v14 running on port ${PORT}`));
