@@ -22,7 +22,15 @@ function saveUsersDB() {
   try { fs.writeFileSync(USERS_FILE, JSON.stringify(usersDB, null, 2)); } catch {}
 }
 
-app.get('/robots.txt', (req, res) => {
+app.get('/robots.txt
+        app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://indoor-players.onrender.com/</loc><priority>1.0</priority></url>
+</urlset>`);
+});
+', (req, res) => {
   res.type('text/plain');
   res.send('User-agent: *\nAllow: /\nSitemap: https://indoor-players.onrender.com/sitemap.xml\n');
 });
