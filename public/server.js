@@ -10,7 +10,7 @@ const io = new Server(server);
 
 app.use(express.json());
 
-// SEO: Robots.txt & Sitemap (express.static ke UPAR taaki hamesha Allow: / serve ho)
+// SEO: Robots.txt & Sitemap (express.static ke UPAR)
 app.get('/robots.txt', (req, res) => {
   res.type('text/plain');
   res.send('User-agent: *\nAllow: /\nSitemap: https://indoor-players.onrender.com/sitemap.xml\n');
@@ -41,21 +41,41 @@ function saveUsersDB() {
 }
 
 app.post('/api/auth', (req, res) => {
-  const { action, username, password, profile, history } = req.body || {};
-  const uname = (username || '').trim().toLowerCase();
-  if (!uname || !password || uname.length < 3) {
-    return res.json({ ok: false, msg: 'Username (min 3 letters) aur password zaroori hai.' });
+  const { action, username, password, profile, history, provider } = req.body || {};
+  const uname = (username || '').trim().toLowerCase().replace(/[^a-z0-9_]/g, '_');
+  if (!uname || uname.length < 3) {
+    return res.json({ ok: false, msg: 'Username kam se kam 3 letters ka hona chahiye.' });
+  }
+  if (action === 'social') {
+    if (usersDB[uname]) {
+      return res.json({ ok: true, isNew: false, profile: usersDB[uname].profile, history: usersDB[uname].history || [] });
+    }
+    usersDB[uname] = {
+      password: password || `social_${provider || 'app'}`,
+      provider: provider || 'google',
+      profile: { ...profile, username: uname, likes: 0, likedBy: [] },
+      history: history || []
+    };
+    saveUsersDB();
+    return res.json({ ok: true, isNew: true, profile: usersDB[uname].profile, history: usersDB[uname].history });
+  }
+  if (!password || password.length < 3) {
+    return res.json({ ok: false, msg: 'Password kam se kam 3 characters ka zaroori hai.' });
   }
   if (action === 'register') {
     if (usersDB[uname]) return res.json({ ok: false, msg: 'Ye username pehle se liya ja chuka hai.' });
-    usersDB[uname] = { password, profile: { ...profile, username: uname, name: username.trim() }, history: history || [] };
+    usersDB[uname] = {
+      password,
+      profile: { ...profile, username: uname, name: (profile?.name || username).trim(), likes: 0, likedBy: [] },
+      history: history || []
+    };
     saveUsersDB();
-    return res.json({ ok: true, profile: usersDB[uname].profile, history: usersDB[uname].history });
+    return res.json({ ok: true, isNew: true, profile: usersDB[uname].profile, history: usersDB[uname].history });
   }
   if (action === 'login') {
     const user = usersDB[uname];
     if (!user || user.password !== password) return res.json({ ok: false, msg: 'Galat username ya password!' });
-    return res.json({ ok: true, profile: user.profile, history: user.history });
+    return res.json({ ok: true, isNew: false, profile: user.profile, history: user.history || [] });
   }
   res.json({ ok: false, msg: 'Invalid request.' });
 });
@@ -63,24 +83,68 @@ app.post('/api/auth', (req, res) => {
 app.post('/api/sync', (req, res) => {
   const { username, password, profile, history } = req.body || {};
   const uname = (username || '').trim().toLowerCase();
-  if (usersDB[uname] && usersDB[uname].password === password) {
-    usersDB[uname].profile = profile;
+  if (usersDB[uname] && (usersDB[uname].password === password || usersDB[uname].provider)) {
+    const existingLikes = usersDB[uname].profile?.likes || 0;
+    const existingLikedBy = usersDB[uname].profile?.likedBy || [];
+    usersDB[uname].profile = { ...profile, likes: Math.max(existingLikes, profile.likes || 0), likedBy: existingLikedBy };
     if (history) usersDB[uname].history = history;
     saveUsersDB();
-    return res.json({ ok: true });
+    return res.json({ ok: true, likes: usersDB[uname].profile.likes });
   }
   res.json({ ok: false });
+});
+
+app.get('/api/profile/:username', (req, res) => {
+  const uname = (req.params.username || '').trim().toLowerCase();
+  const u = usersDB[uname];
+  if (!u) return res.json({ ok: false });
+  const p = u.profile || {};
+  res.json({
+    ok: true,
+    profile: {
+      username: uname, name: p.name || uname, bio: p.bio || 'Indoor Players Member',
+      flag: p.flag || 'IN', avatar: p.eqAvatar || 'P', elo: p.elo || 800,
+      ratings: p.ratings || { bullet: 800, blitz: 800, rapid: p.elo || 800 },
+      matches: p.matches || 0, wins: p.wins || 0, bestStreak: p.bestStreak || 0,
+      xp: p.xp || 0, likes: p.likes || 0, likedBy: p.likedBy || [], tourneyWins: p.tourneyWins || 0
+    }
+  });
+});
+
+app.post('/api/like', (req, res) => {
+  const { targetUsername, fromUsername } = req.body || {};
+  const tUname = (targetUsername || '').trim().toLowerCase();
+  const fUname = (fromUsername || '').trim().toLowerCase();
+  if (!tUname || !fUname || tUname === fUname) return res.json({ ok: false, msg: 'Invalid like.' });
+  if (!usersDB[tUname]) {
+    return res.json({ ok: true, likes: 1, liked: true });
+  }
+  const p = usersDB[tUname].profile;
+  if (!Array.isArray(p.likedBy)) p.likedBy = [];
+  let liked = false;
+  if (p.likedBy.includes(fUname)) {
+    p.likedBy = p.likedBy.filter(x => x !== fUname);
+    p.likes = Math.max(0, (p.likes || 1) - 1);
+  } else {
+    p.likedBy.push(fUname);
+    p.likes = (p.likes || 0) + 1;
+    liked = true;
+  }
+  saveUsersDB();
+  res.json({ ok: true, likes: p.likes, liked });
 });
 
 app.get('/api/leaderboard', (req, res) => {
   const list = Object.values(usersDB)
     .map(u => ({
+      username: u.profile?.username || 'player',
       name: u.profile?.name || 'Player',
-      flag: u.profile?.flag || '🇮🇳',
-      avatar: u.profile?.eqAvatar || '🧑',
+      flag: u.profile?.flag || 'IN',
+      avatar: u.profile?.eqAvatar || 'P',
       elo: u.profile?.elo || 800,
       coins: u.profile?.coins || 500,
-      wins: u.profile?.wins || 0
+      wins: u.profile?.wins || 0,
+      likes: u.profile?.likes || 0
     }))
     .sort((a, b) => b.elo - a.elo)
     .slice(0, 15);
@@ -147,12 +211,12 @@ function pairPlayers(p1Sock, p2Sock, gameType, timeControl, isTourney = false, t
   if (onlinePlayers.has(p2Sock.id)) { onlinePlayers.get(p2Sock.id).inGame = true; onlinePlayers.get(p2Sock.id).roomCode = code; onlinePlayers.get(p2Sock.id).gameType = gameType || 'chess'; }
   broadcastOnline();
 
-  p1Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'w', timeControl: timeControl ?? 600, opponentName: p2.name, isTourney, tourneyRound });
-  p2Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'b', timeControl: timeControl ?? 600, opponentName: p1.name, isTourney, tourneyRound });
+  p1Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'w', timeControl: timeControl ?? 600, opponentName: p2.name, opponentUsername: p2.username, isTourney, tourneyRound });
+  p2Sock.emit('directMatchStart', { code, gameType: gameType || 'chess', color: 'b', timeControl: timeControl ?? 600, opponentName: p1.name, opponentUsername: p1.username, isTourney, tourneyRound });
 }
 
 io.on('connection', (socket) => {
-  onlinePlayers.set(socket.id, { id: socket.id, username: 'guest', name: 'Guest', flag: '🇮🇳', avatar: '🧑', elo: 800, inGame: false, roomCode: null, gameType: null });
+  onlinePlayers.set(socket.id, { id: socket.id, username: 'guest', name: 'Guest', flag: 'IN', avatar: 'P', elo: 800, likes: 0, inGame: false, roomCode: null, gameType: null });
   broadcastOnline();
   broadcastTourney();
 
@@ -161,9 +225,9 @@ io.on('connection', (socket) => {
     if (code) socket.to(code).emit('oppNetStatus', { status, ping });
   });
 
-  socket.on('globalChat', ({ sender, flag, avatar, text }) => {
+  socket.on('globalChat', ({ sender, flag, text }) => {
     if (!text || !text.trim()) return;
-    io.emit('globalChat', { sender: sender || 'Player', flag: flag || '🇮🇳', avatar: avatar || '🧑', text: text.trim().slice(0, 200) });
+    io.emit('globalChat', { sender: sender || 'Player', flag: flag || 'IN', text: text.trim().slice(0, 200) });
   });
 
   socket.on('registerPresence', (p) => {
@@ -173,9 +237,10 @@ io.on('connection', (socket) => {
       id: socket.id,
       username: (p.username || 'guest').toLowerCase(),
       name: p.name || 'Player',
-      flag: p.flag || '🇮🇳',
-      avatar: p.avatar || '🧑',
+      flag: p.flag || 'IN',
+      avatar: p.avatar || 'P',
       elo: p.elo || 800,
+      likes: p.likes || 0,
       inGame: Boolean(socket.data.roomCode),
       roomCode: socket.data.roomCode || prev.roomCode || null,
       gameType: prev.gameType || null
@@ -183,7 +248,6 @@ io.on('connection', (socket) => {
     broadcastOnline();
   });
 
-  // 4-Player Knockout Tournament
   socket.on('joinTournament', () => {
     tourneyQueue = tourneyQueue.filter(id => io.sockets.sockets.has(id));
     if (!tourneyQueue.includes(socket.id)) tourneyQueue.push(socket.id);
@@ -220,21 +284,18 @@ io.on('connection', (socket) => {
     }
   });
 
-  // Live Spectator Mode
   socket.on('spectateRoom', ({ code }) => {
     const room = rooms.get(code);
     if (!room || room.gameType !== 'chess') return socket.emit('roomError', 'Live match available nahi hai.');
     socket.join(code);
     socket.data.spectatingCode = code;
     socket.emit('spectateStart', {
-      code,
-      fen: room.fen,
+      code, fen: room.fen,
       whiteName: room.players.w?.name || 'White',
       blackName: room.players.b?.name || 'Black'
     });
   });
 
-  // 30-Second Auto-Reconnect
   socket.on('rejoinRoom', ({ code, color }) => {
     const room = rooms.get(code);
     if (!room || !room.players[color]) return socket.emit('rejoinFailed');
@@ -333,12 +394,31 @@ io.on('connection', (socket) => {
     socket.to(code).emit('opponentMove', move);
   });
   socket.on('gameAction', ({ code, action }) => socket.to(code).emit('gameAction', action));
-  socket.on('emojiReaction', ({ code, emoji }) => socket.to(code).emit('emojiReaction', { emoji }));
   socket.on('chatMessage', ({ code, sender, text }) => {
     if (!text || !text.trim()) return;
     io.to(code).emit('chatMessage', { sender, text: text.trim().slice(0, 200) });
   });
   socket.on('resign', ({ code, color }) => socket.to(code).emit('opponentResigned', { color }));
+
+  // Synced Exit: jab ek player Exit confirm kare to opponent ka bhi game back ho jaye
+  socket.on('playerExited', ({ code, playerName }) => {
+    if (code && rooms.has(code)) {
+      socket.to(code).emit('opponentExited', { playerName: playerName || 'Opponent' });
+      socket.to(code).emit('callEnd');
+      const room = rooms.get(code);
+      ['w', 'b'].forEach(c => {
+        const pid = room.players[c]?.id;
+        if (pid && onlinePlayers.has(pid)) {
+          onlinePlayers.get(pid).inGame = false;
+          onlinePlayers.get(pid).roomCode = null;
+        }
+        const s = pid ? io.sockets.sockets.get(pid) : null;
+        if (s) { s.leave(code); s.data.roomCode = null; }
+      });
+      rooms.delete(code);
+      broadcastOnline();
+    }
+  });
 
   socket.on('rtcOffer', ({ code, offer, fromName }) => socket.to(code).emit('rtcOffer', { offer, fromName }));
   socket.on('rtcAnswer', ({ code, answer }) => socket.to(code).emit('rtcAnswer', { answer }));
@@ -400,4 +480,4 @@ function handleDisconnect(socket, isFullDisconnect, isExplicitLeave) {
 }
 
 const PORT = process.env.PORT || 3000;
-server.listen(PORT, () => console.log(`♛ Indoor Players v14 running on port ${PORT}`));
+server.listen(PORT, () => console.log(`Indoor Players v15 running on port ${PORT}`));
