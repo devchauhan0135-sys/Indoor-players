@@ -9,6 +9,24 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.json());
+
+// SEO: Robots.txt & Sitemap (express.static ke UPAR taaki hamesha Allow: / serve ho)
+app.get('/robots.txt', (req, res) => {
+  res.type('text/plain');
+  res.send('User-agent: *\nAllow: /\nSitemap: https://indoor-players.onrender.com/sitemap.xml\n');
+});
+
+app.get('/sitemap.xml', (req, res) => {
+  res.type('application/xml');
+  res.send(`<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://indoor-players.onrender.com/</loc>
+    <priority>1.0</priority>
+  </url>
+</urlset>`);
+});
+
 app.use(express.static(path.join(__dirname, 'public')));
 app.use(express.static(__dirname));
 
@@ -21,19 +39,6 @@ try {
 function saveUsersDB() {
   try { fs.writeFileSync(USERS_FILE, JSON.stringify(usersDB, null, 2)); } catch {}
 }
-
-app.get('/robots.txt
-        app.get('/sitemap.xml', (req, res) => {
-  res.type('application/xml');
-  res.send(`<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://indoor-players.onrender.com/</loc><priority>1.0</priority></url>
-</urlset>`);
-});
-', (req, res) => {
-  res.type('text/plain');
-  res.send('User-agent: *\nAllow: /\nSitemap: https://indoor-players.onrender.com/sitemap.xml\n');
-});
 
 app.post('/api/auth', (req, res) => {
   const { action, username, password, profile, history } = req.body || {};
@@ -371,7 +376,6 @@ function handleDisconnect(socket, isFullDisconnect, isExplicitLeave) {
       socket.leave(code);
       rooms.delete(code);
     } else {
-      // 30-second grace period for auto-reconnect
       socket.to(code).emit('opponentReconnecting');
       const timerKey = `${code}_${color}`;
       const t = setTimeout(() => {
